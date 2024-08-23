@@ -10,5 +10,5 @@ In order to store multiple reference articles, the reference articles had to be 
 The following experiments was done with the chunking size.
 
 **Experiment 1: Chunking only when the article text exceeds token size**
-
+To 
  
