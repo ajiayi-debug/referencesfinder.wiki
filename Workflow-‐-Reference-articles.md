@@ -31,7 +31,15 @@ To ensure that cosine similarity is accurate, We have to ensure that the words w
 
 **Experiment 4: Semantic chunking with gpt 4o re-ranking outputs**
 
-Ranking the chunks is important as we only want to get the top 3 most semantically similar chunks to the text in the main article. Hence, we need to solve the issue of poor ranking by cosine similarity. I ran some experiments with gpt 4o and discovered that the ranking by gpt 4o coincides with human ranking of chunks in terms of semantic meaning of chunks with text in main article. gpt 4o was also able to detect if the chunks are not semantically similar to text in main article (even though cosine similarity is >0.5 due to certain texts that repeats in the chunk that causes cosine similarity to increase, though the chunk is overall not semantically similar to text in main article). These chunks are usually ranked lower after the re-ranking. Hence, after re-ranking by gpt 4o, we prune the chunks to get the top 3 chunks most semantically similar to each text in the main article, which after human checking seems to be a valid workflow (currently sent to an expert in the topic to vet). This experiment seems to be the most successful and was chosen as the current workflow. 
+Ranking the chunks is important as we only want to get the top 3 most semantically similar chunks to the text in the main article. Hence, we need to solve the issue of poor ranking by cosine similarity. I ran some experiments with gpt 4o and discovered that the ranking by gpt 4o coincides with human ranking of chunks in terms of semantic meaning of chunks with text in main article. 
+
+The prompt used to re-rank the chunks was:
+
+```
+You are a semantic ranker. You rank the list according to how semantically similar the text in the list is to the text for comparison. Make sure that if the text for comparison is positive about a certain subject, the text in the list is ALSO positive about that SAME subject and VICE VERSA. You output the rank of the list as a list of indexes ONLY.
+```
+
+gpt 4o was also able to detect if the chunks are not semantically similar to text in main article (even though cosine similarity is >0.5 due to certain texts that repeats in the chunk that causes cosine similarity to increase, though the chunk is overall not semantically similar to text in main article). These chunks are usually ranked lower after the re-ranking. Hence, after re-ranking by gpt 4o, we prune the chunks to get the top 3 chunks most semantically similar to each text in the main article, which after human checking seems to be a valid workflow (currently sent to an expert in the topic to vet). This experiment seems to be the most successful and was chosen as the current workflow. 
 
 Final workflow:
 
