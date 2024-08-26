@@ -1,6 +1,6 @@
 **Reference checking**
 
-In order to determine if a reference used for citation is valid, we will need to fact check if the text that cites the reference truly represents the reference in the cited article. To do this, we will need retrieve the texts in the reference article that are semantically similar to the text in the main article that cited the reference article and compare the text in the reference article and the text in the main article that cited the reference article. Multiple experimentation was done and a final workflow was chosen (RAG with semantic chunking)
+In order to determine if a reference used for citation is valid, we will need to fact check if the text that cites the reference truly represents the reference in the cited article. To do this, we will need retrieve the texts in the reference article that are semantically similar to the text in the main article that cited the reference article and compare the text in the reference article and the text in the main article that cited the reference article. Multiple experimentation was done and a final workflow was chosen (RAG with semantic chunking). This workflow can also be used to check and compare which new references can be used to update the article.
 
 The reference articles are to be provided by the user (in future, will try to have a way to find the reference articles from the web using AI) due to pay walls.
 
@@ -15,7 +15,15 @@ To ensure that documents can fit within token limit of text embedding 3 large, w
 
 **Experiment 2: No chunking or embedding, just send whole reference articles through gpt 4o**
 
-Since gpt 4o has proved to be good at extracting text, I decided to just insert the whole reference article and the text in the main article referencing the reference article and prompt gpt 4o to search for the sentence(s) that is most semantically similar to the main text referencing the reference article. The results proved to be promising, with selected text being semantically similar to the text in the main article. However, after reviewing the output with an expert on the example topic, he found that gpt 4o misses out on information. Moreover, there could be a case where reference article text could exceed the context length of gpt 4o (even though gpt 4o can read up to around 300 pages) and chunking should be implemented to avoid this issue. Hence, this workflow can be improved upon. 
+Since gpt 4o has proved to be good at extracting text, I decided to just insert the whole reference article and the text in the main article referencing the reference article and prompt gpt 4o to search for the sentence(s) that is most semantically similar to the main text referencing the reference article. The results proved to be promising, with selected text being semantically similar to the text in the main article. 
+
+The prompt used to look for text in the reference article that is similar to text in main article was:
+
+```
+You are a reference fact checker. You check if the text contents can be found in the PDF. If yes, you highlight the information in the PDF.​
+```
+
+However, after reviewing the output with an expert on the example topic, he found that gpt 4o misses out on information. Moreover, there could be a case where reference article text could exceed the context length of gpt 4o (even though gpt 4o can read up to around 300 pages) and chunking should be implemented to avoid this issue. Hence, this workflow can be improved upon. 
 
 **Experiment 3: Semantic chunking and Retrieval Augmented Generation (RAG)**
 
@@ -37,5 +45,14 @@ This workflow describes the process of identifying and ranking relevant text chu
 ![image](https://github.com/user-attachments/assets/117624e5-f32c-46ff-b48b-65132a477c28)
 
 
+Take note that the column 
 
- 
+```Reference identified by gpt4o in chunk```
+
+Was created using the prompt on gpt 4o
+
+```
+Extract the sentence or sentences in the abstract that is most semantically similiar to the reference.
+```
+
+To further prune the chunks into sentences that are semantically similar to text in main article to make the answer more concise. However, this made the answer miss out on details and hence this column was deemed unnecessary to the workflow. Nevertheless, it acts as a good summary for the chunks and it was also used to double check if the chunk is semantically similar to the text in the main article (outputs no semantic information found if not semantically similar), which helped us detect the discrepancies in cosine similarity ranking. These non-semantically similar chunks are pruned from the final output as they are ranked one of the lowest (beyond top 3 position in rank) and users will not see it in the final output. 
