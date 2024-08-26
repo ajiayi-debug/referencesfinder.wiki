@@ -30,4 +30,12 @@ Final workflow:
 ![image](https://github.com/user-attachments/assets/60599a52-28b4-42c6-9e34-806deeeeab94)
 
 
+This workflow describes the process of identifying and ranking relevant text chunks from a reference article based on their semantic similarity to specific sections of a main article. The reference article text is first divided into cohesive chunks, where each chunk consists of sentences with high cosine similarity to surrounding sentences. These chunks are then compared to reference sections in the main article, with the cosine similarity calculated for each pair after embedding with text embedding 3 large. Chunks with a similarity score above 0.5 are selected, with a maximum of 10 chunks chosen if more meet this criterion. gpt 4o is then used to rank these chunks by their semantic similarity to the reference text in the main article. Finally, the top three most relevant chunks are selected for each reference text in the main article and compiled into a final table, which includes the reference article name, the reference text in the main article, the chosen chunks, and their respective cosine similarity scores. This approach ensures that the most pertinent content from the reference article is highlighted for potential updates or enhancements to the main article.
+
+**Sample Output**
+
+![image](https://github.com/user-attachments/assets/117624e5-f32c-46ff-b48b-65132a477c28)
+
+
+
  
