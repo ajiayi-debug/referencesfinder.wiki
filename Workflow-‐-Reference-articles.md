@@ -19,5 +19,7 @@ Since gpt 4o has proved to be good at extracting text, I decided to just insert 
 
 **Experiment 3: Semantic chunking and RAG**
 
+To ensure that cosine similarity is accurate, We have to ensure that the words within the chunks are of similar meaning and hence the chunk has a singular meaning. This can be done with [semantic chunking](https://github.com/aurelio-labs/semantic-chunkers?tab=readme-ov-file). I have looked at a few semantic chunkers such as [langchain semantic chunker](https://python.langchain.com/v0.2/docs/how_to/semantic-chunker/#split-text), which uses statistical methods to split the text, and using AI to perform semantic chunking (not open source) and have found the semantic chunker by aurelio labs one of the most accurate (and open source). The semantic chunker works by statistically splitting the text based on threshold (of their cosine similarity with each other). 
+
 
  
