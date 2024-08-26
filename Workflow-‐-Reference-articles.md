@@ -6,9 +6,18 @@ The reference articles are to be provided by the user (in future, will try to ha
 
 **Embedding**
 
-In order to store multiple reference articles, the reference articles had to be embedded and stored in a vector database. The embedding was done using text embedding 3 large was it is one of the SOTA embedding models by open ai and is compatible with open ai models. In order to embed articles, chunking was required as some articles exceed the token length that text embedding 3 large can handle. 
+In order to store multiple reference articles, the reference articles had to be embedded and stored in a vector database. The embedding was done using text embedding 3 large was it is one of the SOTA embedding models by open ai and is compatible with open ai models. In order to embed articles, chunking was required as some articles exceeded the token length that text embedding 3 large can handle. 
 The following experiments was done with the chunking size.
 
 **Experiment 1: Chunking only when the article text exceeds token size**
-To 
+
+To ensure that documents can fit within token limit of text embedding 3 large, we chunk documents only when size exceeds token limits of the model. This was inspired by [embedding tutorial by azure openai](https://learn.microsoft.com/en-us/azure/ai-services/openai/tutorials/embeddings?tabs=python-new%2Ccommand-line&pivots=programming-language-python). However, this workflow failed as the cosine similarity between each chunk and the text in the main article was very low, which means that they are not semantically similar at all. Moreover, the top cosine similarity gave inaccurate results, with the top answer not matching the text in the main article in terms of semantic meaning (e.g citation page of the reference article which does not contain information that is semantically similar to the main text in the article). Moreover, the tutorial given by Azure used summaries for the embedding, making the method of chunking unsuitable for my use case. Hence, this workflow cannot be used.
+
+**Experiment 2: No chunking or embedding, just send whole reference articles through gpt 4o**
+
+Since gpt 4o has proved to be good at extracting text, I decided to just insert the whole reference article and the text in the main article referencing the reference article and prompt gpt 4o to search for the sentence(s) that is most semantically similar to the main text referencing the reference article. The results proved to be promising, with selected text being semantically similar to the text in the main article. However, after reviewing the output with an expert on the example topic, he found that gpt 4o misses out on information. Moreover, there could be a case where reference article text could exceed the context length of gpt 4o (even though gpt 4o can read up to around 300 pages) and chunking should be implemented to avoid this issue. Hence, this workflow can be improved upon. 
+
+**Experiment 3: Semantic chunking and RAG**
+
+
  
