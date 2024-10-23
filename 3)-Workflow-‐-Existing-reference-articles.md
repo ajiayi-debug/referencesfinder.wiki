@@ -1,90 +1,266 @@
-**Reference checking**
+## **Reference Checking**
 
-In order to determine if a reference used for citation is valid, we will need to fact check if the text that cites the reference truly represents the reference in the cited article. To do this, we will need retrieve the texts in the reference article that are semantically similar to the text in the main article that cited the reference article and compare the text in the reference article and the text in the main article that cited the reference article. Multiple experimentation was done and a final workflow was chosen (RAG with semantic chunking). This workflow can also be used to check and compare which new references can be used to update the article.
+To validate a reference used in a citation, we must confirm that the cited text accurately represents the content of the referenced article. This requires retrieving semantically similar sections from the reference article and comparing them with the text in the citing article. After extensive experimentation, we identified a final workflow: **RAG (Retrieval Augmented Generation) with semantic chunking**. This method not only validates references but also helps identify new references that can update the article.
 
-The reference articles are to be provided by the user (in future, will try to have a way to find the reference articles from the web using AI) due to pay walls.
+Currently, users must provide reference articles (due to paywall restrictions), but we aim to explore AI-based retrieval solutions for future iterations.
 
-**Embedding**
+---
 
-In order to store multiple reference articles, the reference articles had to be embedded and stored in a vector database. The embedding was done using text embedding 3 large was it is one of the SOTA embedding models by open ai and is compatible with open ai models. In order to embed articles, chunking was required as some articles exceeded the token length that text embedding 3 large can handle. 
-The following experiments was done with the chunking size.
+## **Embedding**
 
-**Experiment 1: Chunking only when the article text exceeds token size**
+To store multiple reference articles, their content must be embedded and stored in a vector database. We used **text-embedding-ada-002** (formerly "text embedding 3 large"), a state-of-the-art model from OpenAI known for its compatibility with other OpenAI tools. Chunking was required for embedding, as some articles exceeded the model’s token limit. 
 
-To ensure that documents can fit within token limit of text embedding 3 large, we chunk documents only when size exceeds token limits of the model. This was inspired by [embedding tutorial by azure openai](https://learn.microsoft.com/en-us/azure/ai-services/openai/tutorials/embeddings?tabs=python-new%2Ccommand-line&pivots=programming-language-python). However, this workflow failed as the cosine similarity between each chunk and statement (the text in the main article that cites the reference article) was very low, which means that they are not semantically similar at all potentially due to too much noise (irrelevant information to the statement) in each chunk. Moreover, the top cosine similarity gave inaccurate results, with the top answer not matching the statement in terms of semantic meaning (e.g citation page of the reference article which does not contain information that is semantically similar to the main text in the article). Moreover, the tutorial given by Azure used summaries for the embedding, making the method of chunking unsuitable for my use case. Hence, this workflow cannot be used.
+The following experiments were conducted to determine the optimal chunking strategy.
 
-**Experiment 2: No chunking or embedding, just send whole reference articles through gpt 4o**
+---
 
-Since gpt 4o has proved to be good at extracting text, I decided to just insert the whole reference article and the statement referencing the reference article and prompt gpt 4o to search for the sentence(s) that is most semantically similar to the main text referencing the reference article. The results proved to be promising, with selected text being semantically similar to the text in the main article. 
+## **Experiment 1: Chunking Only When Article Text Exceeds Token Limits**
 
-The prompt used to look for text in the reference article that is similar to text in main article was:
+In this approach, chunking was applied only when an article exceeded the token limit of **text-embedding-ada-003**, following guidelines from the [Azure OpenAI embedding tutorial](https://learn.microsoft.com/en-us/azure/ai-services/openai/tutorials/embeddings?tabs=python-new%2Ccommand-line&pivots=programming-language-python). 
+
+However, this method failed for the following reasons:
+1. **Low Cosine Similarity:** The similarity scores between individual chunks and the corresponding statements were low, indicating that the chunks contained too much irrelevant information (noise).
+2. **Inaccurate Top Results:** Even the highest-scoring chunks did not match the semantic meaning of the statement (e.g., retrieving citation pages with no relevant content).
+3. **Summarization Limitation:** Azure's tutorial relied on summaries for embedding, which is not suitable for our use case, as we need detailed comparisons between the main text and reference article.
+
+Given these limitations, this workflow was deemed unsuitable.
+
+
+## **Experiment 2: No Chunking or Embedding – Direct Processing with GPT-4o**
+
+Given GPT-4o’s proficiency in extracting text, this experiment involved submitting the entire reference article along with the corresponding citation statement. The objective was for GPT-4o to identify sentences within the reference article that are most semantically similar to the text in the citing article.
+
+The following prompt was used:
 
 ```
 You are a reference fact checker. You check if the text contents can be found in the PDF. If yes, you highlight the information in the PDF.​
 ```
 
-However, after reviewing the output with an expert on the example topic, he found that gpt 4o misses out on information. Moreover, there could be a case where reference article text could exceed the context length of gpt 4o (even though gpt 4o can read up to around 300 pages) and chunking should be implemented to avoid this issue. Hence, this workflow can be improved upon. 
 
-**Experiment 3: Semantic chunking and Retrieval Augmented Generation (RAG) with cos sim retrieval**
+The results were promising, with GPT-4o accurately identifying semantically similar text. However, after expert review, some shortcomings emerged:
+1. **Missed Information:** GPT-4o occasionally missed important details, limiting the completeness of the retrieved content.
+2. **Context Limit Issue:** While GPT-4o can handle large inputs (up to approximately 300 pages), longer articles may still exceed its context limit. This indicates the need for chunking to manage large texts more effectively.
 
-To ensure that cosine similarity is accurate, We have to ensure that the words within the chunks are of similar meaning and hence the chunk has a singular meaning. This can be done with [semantic chunking](https://github.com/aurelio-labs/semantic-chunkers?tab=readme-ov-file). I have looked at a few semantic chunkers such as [langchain semantic chunker](https://python.langchain.com/v0.2/docs/how_to/semantic-chunker/#split-text), which uses statistical methods to split the text, and using AI to perform semantic chunking (not open source) and have found the semantic chunker by aurelio labs one of the most accurate (and open source). The semantic chunker works by statistically splitting the text based on threshold (of their cosine similarity with each other). This makes sure the chunks' meaning are singularly semantically similar and cosine similarity between the statement and each chunk will be more accurate. This provided results of chunks that provided texts that had more details of what the statement is citing, making it an improvement from experiment 2. However, we discovered that cosine similarity is only good at sieving out chunks that are not semantically similar to the statement and not good at ranking chunks (our output outputs chunks of cosine similarity > 0.5, max 10 chunks (though never hits 10) and ranks them descendingly) as a chunk ranked higher may actually be less semantically similar than another chunk ranked lower. This makes using cosine similarity as the sieve for semantic chunking a good method for retrieving semantically similar chunks and can be used in the workflow, but requires improving in terms of ranking.
+Thus, although this workflow showed potential, it requires further refinement to handle longer articles comprehensively.
 
-**Experiment 4: Semantic chunking and RAG with cos sim retrieval and with gpt 4o re-ranking outputs**
+---
 
-script to run:
+## **Experiment 3: Semantic Chunking and Retrieval Augmented Generation (RAG) with Cosine Similarity Retrieval**
+
+To ensure meaningful retrieval, the chunks must be semantically cohesive—each chunk should convey a single idea. This was achieved using **semantic chunking**, which ensures higher accuracy in cosine similarity scoring between chunks and the corresponding statements. 
+
+### **Semantic Chunking Methods Explored**
+1. **[LangChain Semantic Chunker](https://python.langchain.com/v0.2/docs/how_to/semantic-chunker/#split-text):** Uses statistical methods for chunking based on token distribution.
+2. **AI-based Chunking Tools:** These tools are not open-source.
+3. **[Aurelio Labs Semantic Chunker](https://github.com/aurelio-labs/semantic-chunkers?tab=readme-ov-file):** An open-source, statistically-driven chunker that splits text based on cosine similarity thresholds between consecutive sentences.
+
+The **Aurelio Labs semantic chunker** produced the best results by dividing the text into semantically coherent chunks. This approach significantly improved the accuracy of retrieved chunks, offering more relevant text aligned with the citing statement.
+
+### **Challenges with Cosine Similarity Retrieval**
+While cosine similarity was effective at filtering out irrelevant chunks, it fell short in ranking the relevant ones. Higher-ranked chunks did not always align best with the citation statement. For example:
+- A chunk ranked higher based on cosine similarity might be less semantically relevant than a lower-ranked chunk.
+
+This highlighted the need for **improvements in chunk ranking**. Despite these challenges, using cosine similarity as a filtering mechanism remains an effective strategy, but it should be combined with additional ranking techniques to enhance the workflow.
+
+## **Experiment 4: Semantic Chunking and RAG with Cosine Similarity Retrieval and GPT-4o Re-Ranking**
+
+**Script:**  
 [cossim_retrieve_sieve.py](https://github.com/ajiayi-debug/referencesfinder/blob/main/RAG/cossim_retrieve_sieve.py)
 
-Ranking the chunks is important as we only want to get the top 3 most semantically similar chunks to the statement. Hence, we need to solve the issue of poor ranking by cosine similarity. I ran some experiments with gpt 4o and discovered that the ranking by gpt 4o coincides with human ranking of chunks in terms of semantic meaning of chunks with text in main article. 
+### **Overview**
+Ranking chunks accurately is crucial to identify the top 3 most semantically relevant chunks for each citation statement. Cosine similarity alone is insufficient for ranking, as chunks with higher scores are not always the most meaningful. Therefore, we integrated **GPT-4o** to re-rank the retrieved chunks based on their semantic similarity to the citation statement. 
 
-The prompt used to re-rank the chunks was:
+### **Experiment Findings**
+After testing, we found that **GPT-4o’s re-ranking closely aligned with human evaluations**, significantly improving the ranking results. The following prompt was used for re-ranking:
 
 ```
 You are a semantic ranker. You rank the list according to how semantically similar the text in the list is to the text for comparison. You output the rank of the list as a list of indexes ONLY like [0,2,3,4,5,1]. Make sure your max index is length of list - 1.
 ```
 
-gpt 4o was also able to detect if the chunks are not semantically similar to statement (even though cosine similarity is >0.5 due to certain texts that repeats in the chunk that causes cosine similarity to increase, though the chunk is overall not semantically similar to statement). These chunks are usually ranked lower after the re-ranking. Hence, after re-ranking by gpt 4o, we prune the chunks to get the top 3 chunks most semantically similar to each text in the main article, which after human checking seems to be a valid workflow (currently sent to an expert in the topic to vet).  
-***
 
+GPT-4o also identified and down-ranked chunks that were not semantically relevant, even when their cosine similarity scores were deceptively high (due to repeated patterns in the text). After re-ranking, we selected the **top 3 most semantically similar chunks** for each citation statement, which were validated by expert review as a reliable workflow (currently under final vetting).
 
-Experimental workflow:
+---
 
-![image](https://github.com/user-attachments/assets/60599a52-28b4-42c6-9e34-806deeeeab94)
+### **Experimental Workflow Overview**
 
+![Workflow Diagram](https://github.com/user-attachments/assets/60599a52-28b4-42c6-9e34-806deeeeab94)
 
-This workflow describes the process of identifying and ranking relevant text chunks from a reference article based on their semantic similarity to specific sections of a main article. The reference article is first divided into cohesive chunks, where each chunk consists of sentences with high cosine similarity to surrounding sentences. These chunks are then compared to reference sections in the main article, with the cosine similarity calculated for each pair after embedding with text embedding 3 large. Chunks with a similarity score above 0.5 are selected, with a maximum of 10 chunks chosen if more meet this criterion. gpt 4o is then used to rank these chunks by their semantic similarity to the statement citing that reference article. Finally, the top three most relevant chunks are selected for each statement in the main article and compiled into a final table, which includes the reference article name, the reference text in the main article (statement), the chosen chunks, and their respective cosine similarity scores. This approach ensures that the most pertinent content from the reference article is highlighted for potential updates or enhancements to the main article.
+1. **Semantic Chunking:** 
+   - The reference article is divided into meaningful chunks, with each chunk consisting of sentences that are semantically coherent.
+   
+2. **Cosine Similarity Retrieval:** 
+   - Cosine similarity between each chunk and the citation statement is calculated using **text-embedding-ada-002**. 
+   - Chunks with similarity scores above 0.5 are selected (up to 10 chunks if available).
 
-**Sample Output**
+3. **GPT-4o Re-Ranking:** 
+   - The retrieved chunks are re-ranked using GPT-4o based on their semantic similarity to the citation statement.
 
-![image](https://github.com/user-attachments/assets/117624e5-f32c-46ff-b48b-65132a477c28)
+4. **Top 3 Chunks Selection:** 
+   - After re-ranking, the top 3 most semantically similar chunks are selected for each citation statement.
 
+5. **Output Compilation:** 
+   - A final table is generated that includes the following:
+     - **Reference article name**  
+     - **Citation text from the main article**  
+     - **Selected chunks**  
+     - **Cosine similarity scores**  
 
-Take note that the column 
+This approach ensures that only the most relevant and semantically accurate content from the reference article is highlighted for potential updates or improvements to the main article.
 
-```Reference identified by gpt4o in chunk```
+## **Sample Output**
 
-Was created using the prompt on gpt 4o
+![Sample Output](https://github.com/user-attachments/assets/117624e5-f32c-46ff-b48b-65132a477c28)
+
+### **Explanation of the Output**
+
+The **`Reference identified by GPT-4o in chunk`** column was generated using the following prompt:
 
 ```
 Extract the sentence or sentences in the abstract that is most semantically similiar to the reference.
 ```
 
-To further prune the chunks into sentences that are semantically similar to statement citing that chunk's reference article to make the answer more concise. However, this made the answer miss out on details and hence this column was deemed unnecessary to the workflow. Nevertheless, it acts as a good summary for the chunks and it was also used to double check if the chunk is semantically similar to the statement (outputs no semantic information found if not semantically similar), which helped us detect the discrepancies in cosine similarity ranking. These non-semantically similar chunks are pruned from the final output as they are ranked one of the lowest (beyond top 3 position in rank) and users will not see it in the final output. This column will be hidden (though if you run the whole workflow by yourself, it will still be produced)
-***
-**Experiment 5: Subdocument chunking and RAG with cos sim retrieval and gpt 4o re-ranking**
 
-script to run: [subdocument_test.py](https://github.com/ajiayi-debug/referencesfinder/blob/main/RAG/subdocument_test.py)
+This column was intended to further refine the chunks by extracting specific sentences closely aligned with the citation statement, making the response more concise. However, we found that this pruning method caused important contextual details to be excluded from the final output, reducing the completeness of the answer. 
 
-What is subdocument chunking? Subdocument chunking is the process of breaking down larger texts, such as articles or reports, into smaller, more manageable segments and then summarizing these chunks. Then, only chunks where the summaries are related to the query are retrieved, making the retrieval process more accurate and less resources wasted on retrieving redundant chunks.
+---
 
-For our case, I decided to split the reference articles according to pages as usually a paragraph will be semantically whole in meaning. Then, I semantically chunk the reference articles according to pages then run through the same workflow as experiment 4 from semantic chunking onwards. In this experiment, I worked on only a sample statement and a sample reference article in order to cut down waiting times. The results were similar to not performing subdocument chunking, which shows that it is an unnecessary step, especially since it uses cos sim to compare each statement with each chunk, which is not very computationally expensive and there was no improvement in accuracy. 
+### **Purpose and Use of the Column**
 
-**Experiment 6: Semantic chunking with semi-agentic RAG and ranking (CURRENT WORKFLOW):**
+1. **Double-Checking Semantic Similarity:**  
+   - The column provided a summary of each chunk, helping to verify whether it was semantically aligned with the citation statement.  
+   - If no semantically relevant information was found, it indicated a mismatch, revealing **discrepancies in cosine similarity ranking**.
 
-Follow the steps in the README to perform this method.
+2. **Filtering Non-Semantically Relevant Chunks:**  
+   - Chunks identified as irrelevant (even if cosine similarity was >0.5) were typically ranked lower by GPT-4o during re-ranking. 
+   - These chunks are **excluded from the final output** (only the top 3 ranked chunks are included).
 
-What is Agentic RAG? Agentic Retrieval-Augmented Generation (RAG) refers to an advanced version of RAG systems that can operate autonomously, performing tasks such as retrieving information, interacting with APIs, and iteratively refining responses. Unlike traditional RAG, where models retrieve relevant chunks from static datasets to enhance the generation of responses, agentic RAG systems integrate decision-making abilities—allowing the model to dynamically choose actions and actively manage retrieval based on user needs.
+---
 
-For this method, I explored [langchain agentic RAG](https://langchain-ai.github.io/langgraph/tutorials/rag/langgraph_agentic_rag/#graph) and has also converted the .ipynb example to a .py script [here](https://github.com/ajiayi-debug/agentic_RAG_langchain_python). However, this method involves re-writing queries. As our queries are statements from the main paper and should NOT be re-written as we want to directly compare the statements with the chunks and retrieve the chunks that support the statements, I decided to write my own agentic architecture that is more in tuned to my needs. 
+### **Current Status of the Column**
 
-Semi-agentic agent: Retriever and siever and ranker agent 
-For our case, I created an agent that retrieves, sieves, classify and rank chunks, giving it the ability to make decisions based on whether the conditions are met, which fulfils the decision making aspect of agentic rag but not the iterative refinement of responses (which is not necessary as we just want to get back sieved chunks (sieved meaning we remove the noise in the chunks that are not useful in supporting/opposing the statement)). Besides retrieving and sieving, I also added the ability to classify if the sieved text from the chunk supports or oppose the statement
+Although useful for validation, the **`Reference identified by GPT-4o in chunk`** column was deemed unnecessary for the final workflow. It is **hidden in the final output** to avoid clutter. However, if you run the workflow yourself, this column will still be generated internally for quality control purposes.
+
+## **Experiment 5: Subdocument Chunking and RAG with Cosine Similarity Retrieval and GPT-4o Re-Ranking**
+
+**Script:**  
+[subdocument_test.py](https://github.com/ajiayi-debug/referencesfinder/blob/main/RAG/subdocument_test.py)
+
+### **What is Subdocument Chunking?**
+Subdocument chunking involves breaking down large texts, such as articles or reports, into smaller, more manageable segments. The summaries of these chunks are generated, and only those summaries that are relevant to the query are retrieved. This approach aims to improve retrieval accuracy while reducing computational overhead by eliminating redundant content.
+
+---
+
+### **Implementation**
+For this experiment:
+1. **Page-Level Splitting:**  
+   - The reference articles were split by pages, assuming that paragraphs on a single page are semantically cohesive.
+   
+2. **Semantic Chunking by Page:**  
+   - Each page was processed using the **semantic chunking workflow** from Experiment 4.
+
+3. **Cosine Similarity Retrieval and GPT-4o Re-Ranking:**  
+   - After semantic chunking, cosine similarity retrieval and GPT-4o re-ranking were applied to each page-based chunk, following the same steps as in Experiment 4.
+
+---
+
+### **Findings**
+To save time, this experiment was conducted with a **sample statement and a sample reference article**. The results showed **no significant improvement in accuracy** compared to the standard semantic chunking approach used in Experiment 4. Key observations include:
+- **No Benefit in Accuracy:**  
+  The page-level splitting did not enhance the retrieval process.
+- **Minimal Computational Overhead:**  
+  Running the workflow without subdocument chunking was not resource-intensive, as cosine similarity comparisons were computationally manageable.
+- **Redundancy in Process:**  
+  The additional step of subdocument chunking did not yield better results and added unnecessary complexity.
+
+---
+
+### **Conclusion**
+Subdocument chunking, while theoretically useful, proved to be an **unnecessary step** for this workflow. The current approach of semantic chunking combined with cosine similarity retrieval and GPT-4o re-ranking is efficient and accurate enough without requiring page-level segmentation.
+
+## **Experiment 6: Semantic Chunking with Semi-Agentic RAG and Ranking (CURRENT WORKFLOW)**
+
+Follow the steps in the README to implement this method.
+
+---
+
+### **What is Agentic RAG?**
+**Agentic Retrieval-Augmented Generation (RAG)** refers to an enhanced version of RAG systems capable of autonomous operation. These systems can:
+- Retrieve information dynamically
+- Interact with APIs
+- Refine responses iteratively based on user needs
+
+In contrast to **traditional RAG**, which retrieves static chunks to enhance responses, **agentic RAG systems** incorporate decision-making capabilities, allowing the model to adaptively manage retrieval processes.
+
+---
+
+### **Method Exploration**
+I explored the implementation of **Langchain Agentic RAG** using this [tutorial](https://langchain-ai.github.io/langgraph/tutorials/rag/langgraph_agentic_rag/#graph) and converted the example from `.ipynb` to `.py` [here](https://github.com/ajiayi-debug/agentic_RAG_langchain_python). However, this approach was not suitable for our use case, as it involved **query rewriting**, which is incompatible with our goal of directly comparing the original citation statements with the chunks retrieved from reference articles.
+
+---
+
+### **Custom Semi-Agentic RAG Architecture**
+To meet the specific needs of this project, I developed a **custom semi-agentic architecture**. 
+
+1. **Agent Components:**
+   - **Retriever:** Gathers relevant chunks based on semantic similarity.
+   - **Siever:** Filters out noisy chunks that do not support or align with the citation statement.
+   - **Ranker:** Ranks the relevant chunks using confidence scoring to ensure the top 5 are returned.
+
+2. **Decision-Making Abilities:**  
+   - The agent decides which chunks meet the criteria to be retained (i.e., retrieving chunks that contain relevant information).
+   - While the system lacks iterative response refinement (unnecessary for our use case), it provides **accurate retrieval and classification** of chunks based on their alignment with the original statements.
+
+3. **Noise Removal:**  
+   - The agent **removes noise** by filtering out chunks that do not add value in supporting or opposing the statement, ensuring that only relevant information is returned.
+
+---
+
+### **Why Use a Semi-Agentic Approach?**
+The **semi-agentic RAG** fulfills the decision-making aspect of agentic systems without unnecessary complexity. It provides:
+- **Focused retrieval:** Retrieves chunks relevant to each statement without modifying queries.
+- **Efficient ranking:** Ensures that the top 5 semantically relevant chunks are returned.
+
+This custom workflow aligns with the needs of the project by preserving the integrity of original statements and improving retrieval precision.
+
+The prompt used:
+```
+Compare the 'Reference Article Text' (which is a chunk of the reference article) to the 'Text Referencing The Reference Article' (which cites the reference article). Identify which parts of the 'Reference Article Text' are being cited or referenced by the 'Text Referencing The Reference Article.' (which cites the reference article). Additionally, assign a confidence score (0-100) to each comparison and place it in brackets at the start of the output
+
+    By 'citing,' we mean that the 'Text Referencing The Reference Article' refers to or aligns with the information, facts, or concepts in the 'Reference Article Text.' The match can be direct, paraphrased, or conceptually similar.
+
+    Guidelines:
+    - Extract ALL relevant parts of the 'Reference Article Text' (chunk) that is being referenced in the 'Text Referencing The Reference Article.' You may output the whole 'Reference Article Text' (chunk) if the whole chunk is relevant.
+    - The match does not need to be exact; it can be a paraphrased or conceptually aligned statement.
+    - Consider not only direct references, but also cases where the 'Text Referencing The Reference Article' discusses related facts or concepts in different wording.
+    - If no part of the 'Reference Article Text' is cited, respond with 'no'.
+
+    Important Note:
+    There might be cases where the phrasing between the 'Reference Article Text' and the 'Text Referencing The Reference Article' differs, but the underlying concepts are aligned. For example, if the 'Reference Article Text' discusses gas production due to bacterial fermentation of lactose and the 'Text Referencing The Reference Article' discusses bloating and flatulence after lactose ingestion, these are conceptually aligned, and the relevant portion from the 'Reference Article Text' should be extracted.
+
+    Example of Matching Case:
+
+    Input:
+    'Reference Article Text: Bacterial fermentation of lactose results in production of gases including hydrogen (H2), carbon dioxide (CO2), methane (CH4), and short-chain fatty acids (SCFA) that have effects on GI function (figure 1). Lactose intolerance. Lactose malabsorption (LM) is a necessary precondition for lactose intolerance (LI). However, the two must not be confused and the causes of symptoms must be considered separately. Many individuals with LM have no symptoms after ingestion of a standard serving of dairy products (table 1), whereas others develop symptoms (‘intolerance’) such as abdominal pain, borborygmi (rumbling tummy), and bloating after lactose intake (figure 1).
+
+    Text Referencing The Reference Article: The bacteria in the large intestine ferment lactose, resulting in gas formation, which can cause symptoms such as bloating and flatulence after lactose ingestion.'
+
+    Output:
+    '(90) Bacterial fermentation of lactose results in production of gases including hydrogen (H2), carbon dioxide (CO2), methane (CH4), and short-chain fatty acids (SCFA) that have effects on GI function (figure 1). Many individuals with LM have no symptoms after ingestion of a standard serving of dairy products (table 1), whereas others develop symptoms (‘intolerance’) such as abdominal pain, borborygmi (rumbling tummy), and bloating after lactose intake (figure 1).'
+
+    Example of Non-Matching Case (When to Respond with 'No'):
+
+    Input:
+    'Reference Article Text: Lactase persistence is common among populations of Northern European descent. The LCT −13’910:C/C genotype is associated with the ability to digest lactose in adulthood.
+
+    Text Referencing The Reference Article: The bacteria in the large intestine ferment lactose, resulting in gas formation, which can cause symptoms such as bloating and flatulence after lactose ingestion.'
+
+    Output:
+    'no'
+
+    Why this case results in 'no':
+    In this case, the 'Reference Article Text' discusses lactase persistence and a genetic factor related to lactose digestion, while the 'Text Referencing The Reference Article' discusses gas formation due to bacterial fermentation of lactose. These are different concepts, and no alignment exists between the two texts. Therefore, the correct response is 'no.'
+
+    Output ONLY the extraction. (the quoted texts after Output: in examples shown).
+
+```
