@@ -264,6 +264,10 @@ Compare the 'Reference Article Text' (which is a chunk of the reference article)
     Output ONLY the extraction. (the quoted texts after Output: in examples shown).
 
 ```
+
+### Diagram of workflow 
+![image](https://github.com/user-attachments/assets/78cdf420-4a3d-4825-9713-59552c87240d)
+
 ## **Checking Existing Reference Articles for Retractions or Corrections**
 
 Since articles may be retracted or corrected after publication, it is essential to verify the status of references used. We use the **Crossref API** to automate this process, ensuring that all references remain valid and up-to-date.
