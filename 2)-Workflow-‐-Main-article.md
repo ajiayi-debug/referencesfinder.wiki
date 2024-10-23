@@ -19,9 +19,9 @@ This listed out the text and the citations successfully. Moreover, gpt 4o also m
 
 **Workflow to obtaining text and citation article title**
 
-In order to store the output of gpt 4o for deployment, prompt engineering was required to ensure the output can be used in code. The following prompt was used (as of 23/8/2024):
+In order to store the output of gpt 4o for deployment, prompt engineering was required to ensure the output can be used in code. The following prompt was used (as of 23/10/2024):
 
 ````
-In the following text, what are the full texts of each reference (can be multiple sentences) and the name of the reference articles? Format your response in this manner:[['The lactase activity is usually fully or partially restored during recovery of the intestinal mucosa.','Lactose intolerance in infants, children, and adolescents'],...]
+In the following text, what are the full texts of each reference (can be multiple sentences), the name of the reference articles, the year the articles were published and the author(s) of the articles? Format your response in this manner:[['The lactase activity is usually fully or partially restored during recovery of the intestinal mucosa.','Lactose intolerance in infants, children, and adolescents','2006','Heyman M.B' ],...]
 ````
-This output was a list of list of the text referencing the citation and the reference article name. This allowed us to match the text to the reference articles much more easily which will be described in the next steps.
+This output was a list of list of the statements in the main article (text that cites references), the name of the reference articles, The year the reference articles were published and the authors of the reference articles. We needed to retrieve the statements and the reference article names in order to locate the reference articles inserted into the workflow, chunk them semantically and then compare each chunk with the statement that cite them using a GPT 4o retriever and siever agent to determine which chunk is cited by the statement as well as remove noise (redundant words in the chunk that are not cited by the statement) from the chunk. We also needed to retrieve the year and author of the reference article to allow us to search for new papers beyond the year the current reference article was released as well as to get a better match in papers when checking if the current reference articles has faced any retractions or corrections. 
