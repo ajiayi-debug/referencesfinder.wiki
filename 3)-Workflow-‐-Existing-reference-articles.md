@@ -82,4 +82,8 @@ For our case, I decided to split the reference articles according to pages as us
 
 Follow the steps in the README to perform this method.
 
-What is Agentic RAG? 
+What is Agentic RAG? Agentic Retrieval-Augmented Generation (RAG) refers to an advanced version of RAG systems that can operate autonomously, performing tasks such as retrieving information, interacting with APIs, and iteratively refining responses. Unlike traditional RAG, where models retrieve relevant chunks from static datasets to enhance the generation of responses, agentic RAG systems integrate decision-making abilities—allowing the model to dynamically choose actions and actively manage retrieval based on user needs.
+
+For this method, I explored [langchain agentic RAG](https://langchain-ai.github.io/langgraph/tutorials/rag/langgraph_agentic_rag/#graph) and has also converted the .ipynb example to a .py script [here](https://github.com/ajiayi-debug/agentic_RAG_langchain_python). However, this method involves re-writing queries. As our queries are statements from the main paper and should NOT be re-written as we want to directly compare the statements with the chunks and retrieve the chunks that support the statements, I decided to write my own agentic architecture that is more in tuned to my needs. 
+
+Semi-agentic agent: Retriever and siever and ranker agent 
