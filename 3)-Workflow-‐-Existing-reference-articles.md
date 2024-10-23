@@ -25,11 +25,11 @@ You are a reference fact checker. You check if the text contents can be found in
 
 However, after reviewing the output with an expert on the example topic, he found that gpt 4o misses out on information. Moreover, there could be a case where reference article text could exceed the context length of gpt 4o (even though gpt 4o can read up to around 300 pages) and chunking should be implemented to avoid this issue. Hence, this workflow can be improved upon. 
 
-**Experiment 3: Semantic chunking and Retrieval Augmented Generation (RAG)**
+**Experiment 3: Semantic chunking and Retrieval Augmented Generation (RAG) with cos sim retrieval**
 
 To ensure that cosine similarity is accurate, We have to ensure that the words within the chunks are of similar meaning and hence the chunk has a singular meaning. This can be done with [semantic chunking](https://github.com/aurelio-labs/semantic-chunkers?tab=readme-ov-file). I have looked at a few semantic chunkers such as [langchain semantic chunker](https://python.langchain.com/v0.2/docs/how_to/semantic-chunker/#split-text), which uses statistical methods to split the text, and using AI to perform semantic chunking (not open source) and have found the semantic chunker by aurelio labs one of the most accurate (and open source). The semantic chunker works by statistically splitting the text based on threshold (of their cosine similarity with each other). This makes sure the chunks' meaning are singularly semantically similar and cosine similarity between the text from the main article and each chunk will be more accurate. This provided results of chunks that provided texts that had more details of what the text in the main article is referencing, making it an improvement from experiment 2. However, we discovered that cosine similarity is only good at sieving out chunks that are not semantically similar to the text in the main article and not good at ranking chunks (our output outputs chunks of cosine similarity > 0.5, max 10 chunks (though never hits 10) and ranks them descendingly) as a chunk ranked higher may actually be less semantically similar than another chunk ranked lower. This makes using cosine similarity as the sieve for semantic chunking a good method for retrieving semantically similar chunks and can be used in the workflow, but requires improving in terms of ranking.
 
-**Experiment 4: Semantic chunking and RAG with gpt 4o re-ranking outputs**
+**Experiment 4: Semantic chunking and RAG with cos sim retrieval and with gpt 4o re-ranking outputs**
 
 script to run:
 [cossim_retrieve_sieve.py](https://github.com/ajiayi-debug/referencesfinder/blob/main/RAG/cossim_retrieve_sieve.py)
@@ -70,3 +70,16 @@ Extract the sentence or sentences in the abstract that is most semantically simi
 
 To further prune the chunks into sentences that are semantically similar to text in main article to make the answer more concise. However, this made the answer miss out on details and hence this column was deemed unnecessary to the workflow. Nevertheless, it acts as a good summary for the chunks and it was also used to double check if the chunk is semantically similar to the text in the main article (outputs no semantic information found if not semantically similar), which helped us detect the discrepancies in cosine similarity ranking. These non-semantically similar chunks are pruned from the final output as they are ranked one of the lowest (beyond top 3 position in rank) and users will not see it in the final output. This column will be hidden (though if you run the whole workflow by yourself, it will still be produced)
 ***
+**Experiment 5: Subdocument chunking and RAG with cos sim retrieval and gpt 4o re-ranking**
+
+script to run: [subdocument_test.py](https://github.com/ajiayi-debug/referencesfinder/blob/main/RAG/subdocument_test.py)
+
+What is subdocument chunking? Subdocument chunking is the process of breaking down larger texts, such as articles or reports, into smaller, more manageable segments and then summarizing these chunks. Then, only chunks where the summaries are related to the query are retrieved, making the retrieval process more accurate and less resources wasted on retrieving redundant chunks.
+
+For our case, I decided to split the reference articles according to pages as usually a paragraph will be semantically whole in meaning. Then, I semantically chunk the reference articles according to pages then run through the same workflow as experiment 4 from semantic chunking onwards. In this experiment, I worked on only a sample statement and a sample reference article in order to cut down waiting times. The results were similar to not performing subdocument chunking, which shows that it is an unnecessary step, especially since it uses cos sim to compare each statement with each chunk, which is not very computationally expensive and there was no improvement in accuracy. 
+
+**Experiment 6: Semantic chunking with semi-agentic RAG and ranking (CURRENT WORKFLOW):**
+
+Follow the steps in the README to perform this method.
+
+What is Agentic RAG? 
