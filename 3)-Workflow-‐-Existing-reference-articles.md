@@ -178,9 +178,9 @@ To save time, this experiment was conducted with a **sample statement and a samp
 ### **Conclusion**
 Subdocument chunking, while theoretically useful, proved to be an **unnecessary step** for this workflow. The current approach of semantic chunking combined with cosine similarity retrieval and GPT-4o re-ranking is efficient and accurate enough without requiring page-level segmentation.
 
-## **Experiment 6: Semantic Chunking with Semi-Agentic RAG and Ranking (CURRENT WORKFLOW)**
+## **Experiment 6: Semantic Chunking with Semi-Agentic RAG and Ranking (Current workflow)**
 
-Follow the steps in the README to implement this method.
+Follow the steps in the [README](https://github.com/ajiayi-debug/agentic_RAG_langchain_python) to implement this method.
 
 ---
 
