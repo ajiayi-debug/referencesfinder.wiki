@@ -265,4 +265,51 @@ Compare the 'Reference Article Text' (which is a chunk of the reference article)
 
 ```
 
+## **Checking Existing Reference Articles for Retractions or Corrections**
 
+Since articles can be retracted or corrected after publication, it is essential to verify the status of the references used. We utilize the **Crossref API** to automate this process, ensuring that the references are still valid and have not undergone any retractions or corrections.
+
+---
+
+### **How the Crossref API Works**
+The **Crossref API** provides metadata about academic publications, including:
+- **Retraction notices**  
+- **Correction updates**  
+- **DOI information**  
+
+By querying the API, we can determine whether a reference has been retracted, corrected, or updated with an erratum. 
+
+---
+
+### **Implementation Steps**
+1. **Extract DOI from Reference List:**  
+   Using the reference article name, year of publishing and author, we get the DOI of the reference article using the Crossref API
+
+2. **API Query:**  
+   For each DOI, the following query is made to the Crossref API: 
+```
+https://api.crossref.org/works/{DOI}
+```
+
+3. **Check for Retractions or Corrections:**  
+- **Retracted:** The metadata will indicate if the article has been formally retracted.
+- **Corrected:** Any updates or corrections will be noted in the response.
+
+4. **Automated Alerts:**  
+If a reference is identified as retracted or corrected, it is flagged for further review to ensure the citation in the article remains valid through a csv output to the user.
+
+---
+
+### **Handling Missing or Non-DOI References**
+In cases where references lack a DOI, the **Crossref API** might not provide reliable results. In this case, the paper is skipped and the user has to search manually for the paper (but most of the time it was not necessary)
+
+---
+
+### **Benefits of Automated Reference Checks**
+- **Time-saving:** Automates the process of checking retractions and corrections, reducing manual effort.
+- **Accuracy:** Ensures the use of only valid and up-to-date references.
+- **Compliance:** Helps maintain high-quality standards by ensuring that citations are not based on outdated or invalid research.
+
+This integration with the Crossref API ensures that references used in articles are current, accurate, and aligned with the latest updates in academic literature.
+
+ 
