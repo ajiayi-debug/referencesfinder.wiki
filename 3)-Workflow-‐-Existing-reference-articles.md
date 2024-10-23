@@ -180,7 +180,7 @@ Subdocument chunking, while theoretically useful, proved to be an **unnecessary 
 
 ## **Experiment 6: Semantic Chunking with Semi-Agentic RAG and Ranking (Current workflow)**
 
-Follow the steps in the [README](https://github.com/ajiayi-debug/agentic_RAG_langchain_python) to implement this method.
+Follow the steps in the [README](https://github.com/ajiayi-debug/referencesfinder) to implement this method.
 
 ---
 
