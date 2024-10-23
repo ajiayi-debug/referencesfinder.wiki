@@ -29,7 +29,7 @@ However, after reviewing the output with an expert on the example topic, he foun
 
 To ensure that cosine similarity is accurate, We have to ensure that the words within the chunks are of similar meaning and hence the chunk has a singular meaning. This can be done with [semantic chunking](https://github.com/aurelio-labs/semantic-chunkers?tab=readme-ov-file). I have looked at a few semantic chunkers such as [langchain semantic chunker](https://python.langchain.com/v0.2/docs/how_to/semantic-chunker/#split-text), which uses statistical methods to split the text, and using AI to perform semantic chunking (not open source) and have found the semantic chunker by aurelio labs one of the most accurate (and open source). The semantic chunker works by statistically splitting the text based on threshold (of their cosine similarity with each other). This makes sure the chunks' meaning are singularly semantically similar and cosine similarity between the text from the main article and each chunk will be more accurate. This provided results of chunks that provided texts that had more details of what the text in the main article is referencing, making it an improvement from experiment 2. However, we discovered that cosine similarity is only good at sieving out chunks that are not semantically similar to the text in the main article and not good at ranking chunks (our output outputs chunks of cosine similarity > 0.5, max 10 chunks (though never hits 10) and ranks them descendingly) as a chunk ranked higher may actually be less semantically similar than another chunk ranked lower. This makes using cosine similarity as the sieve for semantic chunking a good method for retrieving semantically similar chunks and can be used in the workflow, but requires improving in terms of ranking.
 
-**Experiment 4: Semantic chunking with gpt 4o re-ranking outputs**
+**Experiment 4: Semantic chunking and RAG with gpt 4o re-ranking outputs**
 
 Ranking the chunks is important as we only want to get the top 3 most semantically similar chunks to the text in the main article. Hence, we need to solve the issue of poor ranking by cosine similarity. I ran some experiments with gpt 4o and discovered that the ranking by gpt 4o coincides with human ranking of chunks in terms of semantic meaning of chunks with text in main article. 
 
@@ -39,9 +39,11 @@ The prompt used to re-rank the chunks was:
 You are a semantic ranker. You rank the list according to how semantically similar the text in the list is to the text for comparison. Make sure that if the text for comparison is positive about a certain subject, the text in the list is ALSO positive about that SAME subject and VICE VERSA. You output the rank of the list as a list of indexes ONLY.
 ```
 
-gpt 4o was also able to detect if the chunks are not semantically similar to text in main article (even though cosine similarity is >0.5 due to certain texts that repeats in the chunk that causes cosine similarity to increase, though the chunk is overall not semantically similar to text in main article). These chunks are usually ranked lower after the re-ranking. Hence, after re-ranking by gpt 4o, we prune the chunks to get the top 3 chunks most semantically similar to each text in the main article, which after human checking seems to be a valid workflow (currently sent to an expert in the topic to vet). This experiment seems to be the most successful and was chosen as the current workflow. 
+gpt 4o was also able to detect if the chunks are not semantically similar to text in main article (even though cosine similarity is >0.5 due to certain texts that repeats in the chunk that causes cosine similarity to increase, though the chunk is overall not semantically similar to text in main article). These chunks are usually ranked lower after the re-ranking. Hence, after re-ranking by gpt 4o, we prune the chunks to get the top 3 chunks most semantically similar to each text in the main article, which after human checking seems to be a valid workflow (currently sent to an expert in the topic to vet).  
+***
 
-Final workflow:
+
+Experimental workflow:
 
 ![image](https://github.com/user-attachments/assets/60599a52-28b4-42c6-9e34-806deeeeab94)
 
@@ -64,3 +66,4 @@ Extract the sentence or sentences in the abstract that is most semantically simi
 ```
 
 To further prune the chunks into sentences that are semantically similar to text in main article to make the answer more concise. However, this made the answer miss out on details and hence this column was deemed unnecessary to the workflow. Nevertheless, it acts as a good summary for the chunks and it was also used to double check if the chunk is semantically similar to the text in the main article (outputs no semantic information found if not semantically similar), which helped us detect the discrepancies in cosine similarity ranking. These non-semantically similar chunks are pruned from the final output as they are ranked one of the lowest (beyond top 3 position in rank) and users will not see it in the final output. This column will be hidden (though if you run the whole workflow by yourself, it will still be produced)
+***
