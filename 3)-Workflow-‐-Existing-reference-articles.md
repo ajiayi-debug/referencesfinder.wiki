@@ -304,6 +304,25 @@ Compare the 'Reference Article Text' (which is a chunk of the reference article)
 Since articles may be retracted or corrected after publication, it is essential to verify the status of references used. We use the **Crossref API** to automate this process, ensuring that all references remain valid and up-to-date.
 
 ---
+### What is Crossref API?
+
+The **Crossref API** is a service provided by Crossref, a nonprofit organization that collects and maintains metadata for scholarly publications, including **Digital Object Identifiers (DOIs)**. This API allows users to retrieve detailed metadata about research articles, such as:
+
+- **DOI information**
+- **Publication dates**
+- **Authors and affiliations**
+- **Journal information**
+
+---
+
+### Why Use the Crossref API?
+
+In our workflow, the **Crossref API** plays a critical role by ensuring that all references in our content remain **accurate and up-to-date**. It allows us to:
+
+- **Verify existing DOIs** to check if referenced papers have been corrected, retracted, or updated.  
+- **Ensure reference quality** by cross-checking metadata directly from the source.  
+
+By using the Crossref API, we ensure that the articles we update are **scientifically reliable**, which reduces the time and cost of manual reference checks and aligns with FrieslandCampina’s standards of accuracy.
 
 ### **How the Crossref API Works**
 The **Crossref API** provides detailed metadata about academic publications, including:
