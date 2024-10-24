@@ -16,10 +16,10 @@ The following experiments were conducted to determine the optimal chunking strat
 
 ## **Experiment 1: Chunking Only When Article Text Exceeds Token Limits**
 
-In this approach, chunking was applied only when an article exceeded the token limit of **text-embedding-ada-003**, following guidelines from the [Azure OpenAI embedding tutorial](https://learn.microsoft.com/en-us/azure/ai-services/openai/tutorials/embeddings?tabs=python-new%2Ccommand-line&pivots=programming-language-python). 
+In this approach, chunking was applied only when an article exceeded the token limit of **text-embedding-ada-003-large**, following guidelines from the [Azure OpenAI embedding tutorial](https://learn.microsoft.com/en-us/azure/ai-services/openai/tutorials/embeddings?tabs=python-new%2Ccommand-line&pivots=programming-language-python). (original embedding model used in the tutorial was **text-embedding-ada-002**
 
 However, this method failed for the following reasons:
-1. **Low Cosine Similarity:** The similarity scores between individual chunks and the corresponding statements were low, indicating that the chunks contained too much irrelevant information (noise).
+1. **Low Cosine Similarity:** The similarity scores between individual chunks and the corresponding statements were low, indicating that the chunks contained too much irrelevant information (noise). This is because a chunk will most likely have texts that are differing in semantic meaning since it is large (around 8190 tokens).
 2. **Inaccurate Top Results:** Even the highest-scoring chunks did not match the semantic meaning of the statement (e.g., retrieving citation pages with no relevant content).
 3. **Summarization Limitation:** Azure's tutorial relied on summaries for embedding, which is not suitable for our use case, as we need detailed comparisons between the main text and reference article.
 
@@ -41,7 +41,7 @@ The results were promising, with GPT-4o accurately identifying semantically simi
 1. **Missed Information:** GPT-4o occasionally missed important details, limiting the completeness of the retrieved content.
 2. **Context Limit Issue:** While GPT-4o can handle large inputs (up to approximately 300 pages), longer articles may still exceed its context limit. This indicates the need for chunking to manage large texts more effectively.
 
-Thus, although this workflow showed potential, it requires further refinement to handle longer articles comprehensively.
+Thus, although this workflow showed potential, it requires further refinement to handle longer articles comprehensively. Moreover, this is an outdated workflow especially with the creation of RAG.
 
 ---
 
@@ -54,9 +54,11 @@ To ensure meaningful retrieval, the chunks must be semantically cohesive—each 
 2. **AI-based Chunking Tools:** These tools are not open-source.
 3. **[Aurelio Labs Semantic Chunker](https://github.com/aurelio-labs/semantic-chunkers?tab=readme-ov-file):** An open-source, statistically-driven chunker that splits text based on cosine similarity thresholds between consecutive sentences.
 
+As the second chunker was not available to me, I experimented with chunker 1 and 3 and decided to use chunker 3.
+
 #### **Why Aurelio Labs' Statistical Chunker Was Chosen**
 
-After testing both **LangChain's Semantic Chunker** and **Aurelio Labs' Statistical Chunker**, the decision was made to proceed with **Aurelio Labs' Statistical Chunker** for the following reasons:
+After testing both **LangChain's Semantic Chunker (chunker 1)** and **Aurelio Labs' Statistical Chunker (chunker 3)**, the decision was made to proceed with **Aurelio Labs' Statistical Chunker** for the following reasons:
 
 ##### **1. Better Adaptability to Complex Research Papers**
 - Research papers often contain **heterogeneous sections** (e.g., abstract, methods, results, discussions) with fragmented content.
@@ -112,10 +114,10 @@ GPT-4o also identified and down-ranked chunks that were not semantically relevan
 
 
 1. **Semantic Chunking:** 
-   - The reference article is divided into meaningful chunks, with each chunk consisting of sentences that are semantically coherent.
+   - The reference article is divided into meaningful chunks, with each chunk consisting of text that are semantically coherent.
    
 2. **Cosine Similarity Retrieval:** 
-   - Cosine similarity between each chunk and the citation statement is calculated using **text-embedding-ada-002**. 
+   - Cosine similarity between each chunk and the citation statement is calculated using **text-embedding-ada-003-large**. 
    - Chunks with similarity scores above 0.5 are selected (up to 10 chunks if available).
 
 3. **GPT-4o Re-Ranking:** 
@@ -172,20 +174,23 @@ Although useful for validation, the **`Reference identified by GPT-4o in chunk`*
 [subdocument_test.py](https://github.com/ajiayi-debug/referencesfinder/blob/main/RAG/subdocument_test.py)
 
 ### **What is Subdocument Chunking?**
-Subdocument chunking involves breaking down large texts, such as articles or reports, into smaller, more manageable segments. The summaries of these chunks are generated, and only those summaries that are relevant to the query are retrieved. This approach aims to improve retrieval accuracy while reducing computational overhead by eliminating redundant content.
+Subdocument chunking involves breaking down large texts, such as articles or reports, into smaller, more manageable segments. The summaries of these segments are generated, and only those summaries that are relevant to the query are retrieved, which only the chunks of these pages of these summaries are retrieved. This approach aims to improve retrieval accuracy while reducing computational overhead by eliminating redundant content.
+
+<img width="660" alt="Screenshot 2024-10-24 at 3 52 13 PM" src="https://github.com/user-attachments/assets/3e6a9620-9156-44e0-801b-214dd221e040">
+<img width="387" alt="Screenshot 2024-10-24 at 3 52 26 PM" src="https://github.com/user-attachments/assets/666e9a4a-2765-4ccc-8061-438d5ca46dd6">
 
 ---
 
 ### **Implementation**
 For this experiment:
 1. **Page-Level Splitting:**  
-   - The reference articles were split by pages, assuming that paragraphs on a single page are semantically cohesive.
+   - The reference articles were split by pages, assuming that paragraphs on a single page are semantically cohesive. A summary is then generated for each page.
    
 2. **Semantic Chunking by Page:**  
    - Each page was processed using the **semantic chunking workflow** from Experiment 4.
 
 3. **Cosine Similarity Retrieval and GPT-4o Re-Ranking:**  
-   - After semantic chunking, cosine similarity retrieval and GPT-4o re-ranking were applied to each page-based chunk, following the same steps as in Experiment 4.
+   - After semantic chunking, gpt 4o selects the summary that has information that supports the statement. Then, cosine similarity retrieval and GPT-4o re-ranking were applied to each page-based chunk, following the same steps as in Experiment 4.
 
 ---
 
