@@ -108,7 +108,8 @@ GPT-4o also identified and down-ranked chunks that were not semantically relevan
 
 ### **Experimental Workflow Overview**
 
-![Workflow Diagram](https://github.com/user-attachments/assets/60599a52-28b4-42c6-9e34-806deeeeab94)
+<img width="831" alt="Screenshot 2024-10-24 at 3 06 13 PM" src="https://github.com/user-attachments/assets/cfe3d0cf-484a-45e0-a11b-6c562d591674">
+
 
 1. **Semantic Chunking:** 
    - The reference article is divided into meaningful chunks, with each chunk consisting of sentences that are semantically coherent.
