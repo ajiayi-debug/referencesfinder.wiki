@@ -34,17 +34,49 @@ Using the Semantic Scholar API streamlines workflows by eliminating manual searc
 
 ## Process of searching for new papers
 
-Using 'Reference article name' (name of existing reference article), 'Reference text in main article' (statement) and 'Date' (year existing reference article released), we find new papers.
+We use the following elements for querying new papers:
+- **Reference article name** (name of the existing article)  
+- **Reference text in main article** (statement from the article)  
+- **Date** (year the existing article was published)
 
-1) We form keywords using GPT 4o from 'Reference text in main article' (statement) using the following prompt:
+1. **Generating Keywords**:  
+   Using **GPT-4o**, we generate keywords from the reference text with this prompt:
 ```
-What are the keywords in terms of topics for the Text? Use the keywords to write keyword searches based on the keywords identified from the Text. Combine keywords if you think they relate to each other. 
-    Output the keyword searches as a list of strings ONLY in the format: ['lactase activity restoration', 'lactase activity recovery', ...]
+   What are the keywords in terms of topics for the Text? Use the keywords to write keyword searches based on the keywords identified from the Text. Combine keywords if you think they relate to each other. 
+   Output the keyword searches as a list of strings ONLY in the format: ['lactase activity restoration', 'lactase activity recovery', ...]
 ```
-2) We provide the semantic scholar api with the keywords, 'Reference article name' (name of the existing reference article) and 'Date' (year existing reference article released) in order to look for new papers that are released the same or beyond the year the existing reference article is related as well as to ensure the existing reference article is not returned. The api will then return the meta data of the new found papers
 
-3) Using the meta data, we download the papers that can be downloaded 
+2) **Querying the Semantic Scholar API**:
+We pass the generated keywords, the reference article name, and the publication date to the Semantic Scholar API. The search is restricted to papers published in or after the year of the original article to avoid returning the same reference. The API returns metadata for relevant papers.
+
+3) **Downloading Papers**:
+From the returned metadata, we download any papers that are freely accessible for further analysis.
 
 # Choosing new references for updates
 
-In order to determine if the new papers found can be used to update the main article, we need to go through a similar process as chef
+To determine if the new papers are suitable for updating the main article, we use a similar approach as with existing references by employing a **semi-agentic RAG system and semantic chunking**. However, given the higher volume of papers to process, I encountered API rate limits and implemented optimizations using parallel API calls via asyncio and threading.
+
+## Chunking of new papers
+
+The chunking process for new papers mirrors that of the existing references, ensuring consistency in data retrieval and storage.
+
+### Issues faced with api
+1)**Token Refresh Errors (401)**:
+
+As the Azure OpenAI token refreshes every hour, I often faced token expiration issues during long-running processes. I resolved this by:
+* Automatically refreshing the token before the hour mark.
+* Pausing processes during token refresh to prevent errors.
+
+2)**Long Processing Times**:
+
+The entire chunking process could take up to six hours, leading to pauses or failures. To mitigate this, I:
+* Ran the embedding process in batches.
+* Leveraged asyncio for parallel execution to reduce waiting times. Even with these optimizations, this method is still significantly faster than manual human efforts.
+
+3)**Rate Limit Errors (429)**:
+
+Running multiple processes in parallel sometimes triggered rate limit errors. To handle this, I:
+* Implemented try-catch blocks to catch exceptions.
+* Retried the API calls after the recommended wait time, as indicated by the error message.
+
+This approach enables efficient management of academic content updates, ensuring that new references are integrated smoothly with minimal manual intervention.
