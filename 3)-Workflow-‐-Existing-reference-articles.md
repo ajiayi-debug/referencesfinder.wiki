@@ -297,7 +297,8 @@ Compare the 'Reference Article Text' (which is a chunk of the reference article)
 ```
 
 ### Diagram of workflow 
-<img width="714" alt="flowchart of current workflow 22102024" src="https://github.com/user-attachments/assets/89e7ca03-bdc1-4e56-93b1-b2b0da58055e">
+<img width="735" alt="Screenshot 2024-10-24 at 4 14 40 PM" src="https://github.com/user-attachments/assets/9a996999-d642-4505-8d09-1713aae32a08">
+
 
 ## **Checking Existing Reference Articles for Retractions or Corrections**
 
