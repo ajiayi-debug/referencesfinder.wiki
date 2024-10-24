@@ -202,6 +202,7 @@ To save time, this experiment was conducted with a **sample statement and a samp
   Running the workflow without subdocument chunking was not resource-intensive, as cosine similarity comparisons were computationally manageable.
 - **Redundancy in Process:**  
   The additional step of subdocument chunking did not yield better results and added unnecessary complexity.
+<img width="853" alt="Screenshot 2024-10-24 at 3 54 24 PM" src="https://github.com/user-attachments/assets/0d8c3f30-c4d1-4b9a-923c-fe0143a07034">
 
 ---
 
