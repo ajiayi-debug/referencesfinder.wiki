@@ -44,3 +44,7 @@ What are the keywords in terms of topics for the Text? Use the keywords to write
 2) We provide the semantic scholar api with the keywords, 'Reference article name' (name of the existing reference article) and 'Date' (year existing reference article released) in order to look for new papers that are released the same or beyond the year the existing reference article is related as well as to ensure the existing reference article is not returned. The api will then return the meta data of the new found papers
 
 3) Using the meta data, we download the papers that can be downloaded 
+
+# Choosing new references for updates
+
+In order to determine if the new papers found can be used to update the main article, we need to go through a similar process as chef
