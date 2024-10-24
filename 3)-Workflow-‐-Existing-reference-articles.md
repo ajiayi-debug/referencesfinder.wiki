@@ -54,7 +54,28 @@ To ensure meaningful retrieval, the chunks must be semantically cohesive—each 
 2. **AI-based Chunking Tools:** These tools are not open-source.
 3. **[Aurelio Labs Semantic Chunker](https://github.com/aurelio-labs/semantic-chunkers?tab=readme-ov-file):** An open-source, statistically-driven chunker that splits text based on cosine similarity thresholds between consecutive sentences.
 
-The **Aurelio Labs semantic chunker** produced the best results by dividing the text into semantically coherent chunks. This approach significantly improved the accuracy of retrieved chunks, offering more relevant text aligned with the citing statement.
+#### **Why Aurelio Labs' Statistical Chunker Was Chosen**
+
+After testing both **LangChain's Semantic Chunker** and **Aurelio Labs' Statistical Chunker**, the decision was made to proceed with **Aurelio Labs' Statistical Chunker** for the following reasons:
+
+##### **1. Better Adaptability to Complex Research Papers**
+- Research papers often contain **heterogeneous sections** (e.g., abstract, methods, results, discussions) with fragmented content.
+- Aurelio's chunker dynamically adjusts **chunk boundaries** based on local similarity patterns, making it more effective at handling non-linear and diverse sections.
+
+##### **2. Improved Performance for Statement Matching**
+- Aurelio’s chunker produced **more practically relevant chunks** for matching statements in research papers.
+- Its **threshold-based splitting** ensured higher precision in identifying the correct sections, especially in papers with complex or technical content.
+
+##### **3. Robust Handling of Topic Shifts**
+- LangChain’s chunker relies on **adjacency-based merging** of semantically similar sentences, which works best when content flows smoothly.
+- Aurelio's chunker, however, handles **abrupt topic changes** better by adjusting chunk boundaries dynamically, making it ideal for scientific documents.
+
+##### **4. Flexibility and Ease of Use**
+- Aurelio Labs' statistical chunker required **minimal manual tuning**. It automatically determined optimal thresholds, reducing the need for customization and making the workflow more efficient.
+
+##### **Conclusion**
+While both LangChain and Aurelio Labs offer powerful chunking tools, the **statistical chunker from Aurelio Labs** proved to be more practical for the specific task of **chunking research papers** and **finding relevant sections that support statements**. Its ability to **handle content variability** and **adapt dynamically** made it the preferred choice for this project.
+
 
 ### **Challenges with Cosine Similarity Retrieval**
 While cosine similarity was effective at filtering out irrelevant chunks, it fell short in ranking the relevant ones. Higher-ranked chunks did not always align best with the citation statement. For example:
