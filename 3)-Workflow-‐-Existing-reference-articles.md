@@ -80,6 +80,9 @@ While both LangChain and Aurelio Labs offer powerful chunking tools, the **stati
 ### **Challenges with Cosine Similarity Retrieval**
 While cosine similarity was effective at filtering out irrelevant chunks, it fell short in ranking the relevant ones. Higher-ranked chunks did not always align best with the citation statement. For example:
 - A chunk ranked higher based on cosine similarity might be less semantically relevant than a lower-ranked chunk.
+<img width="800" alt="Screenshot 2024-10-24 at 2 31 05 PM" src="https://github.com/user-attachments/assets/9a5ec58a-e855-465b-a77d-a91d8d17fab0">
+<img width="877" alt="Screenshot 2024-10-24 at 2 33 20 PM" src="https://github.com/user-attachments/assets/6ad6b11c-1218-4c01-95c1-f80e7326399e">
+The rows of text chunks (chunked text from the reference article) of the above image are ranked descendingly based on how semantically similar it is to the text (statement that cites the reference article of these chunks). However, the cosine similarity scores do not follow the descending ranking.
 
 This highlighted the need for **improvements in chunk ranking**. Despite these challenges, using cosine similarity as a filtering mechanism remains an effective strategy, but it should be combined with additional ranking techniques to enhance the workflow.
 
