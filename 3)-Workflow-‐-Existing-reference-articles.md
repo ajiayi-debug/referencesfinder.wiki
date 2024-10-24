@@ -1,6 +1,6 @@
 ## **Reference Checking**
 
-To validate a reference used in a citation, we must confirm that the statement (cited text) accurately represents the content (all/part of) of the referenced article. This requires retrieving semantically similar sections from the reference article and comparing them with the text in the citing article. After extensive experimentation, we identified a final workflow: **RAG (Retrieval Augmented Generation) with semantic chunking**. This method not only validates references but also helps identify new references that can update the article.
+To validate a reference used in a citation, we must confirm that the statement (cited text) accurately represents the content (all/part of) of the referenced article. This requires retrieving semantically similar sections from the reference article and comparing them with the text in the citing article. After extensive experimentation, we identified a final workflow: **semi-agentic RAG (Retrieval Augmented Generation) with semantic chunking**. This method not only validates references but also helps identify new references that can update the article.
 
 Currently, users must provide reference articles (due to paywall restrictions), but we aim to explore AI-based retrieval solutions for future iterations.
 
