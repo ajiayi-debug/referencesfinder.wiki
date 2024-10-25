@@ -7,7 +7,7 @@ In this system, there are two core components:
 1. **Evaluator Agent (GPT-4o)**  
 2. **Keyword Generator Agent (GPT-4o)**  
 
-The **Evaluator Agent** monitors the performance of the search by evaluating the **relevance of retrieved papers**. If the keywords used in the search are found to be ineffective (based on the output confidence scores), the **Evaluator Agent** triggers the **Keyword Generator Agent** to **reformulate the keywords** for a better search in the next iteration. 
+The **Evaluator Agent** monitors the performance of the search by evaluating the **relevance of all retrieved papers for each statement**. If the keywords used in the search are found to be ineffective (based on the output confidence scores), the **Evaluator Agent** triggers the **Keyword Generator Agent** to **reformulate the keywords** for a better search in the next iteration. 
 
 This iterative process ensures that more **accurate and relevant papers** are retrieved over time by continuously **refining the keyword searches**.
 
