@@ -132,3 +132,23 @@ Output:
 
 Output ONLY the quoted texts after Output: in examples shown.
 ```
+
+
+#### **Prompt Method Used:**  
+- **Few-shot Prompting**:  
+  The prompt provides **examples** for both matching (support and oppose) and non-matching cases. This helps the model understand how to handle different situations.
+
+- **In-context Learning**:  
+  The model learns from the **examples and structure** provided, allowing it to generalize to new inputs with similar patterns of support or opposition.
+
+- **Zero-shot Elements**:  
+  Even though examples are given, each individual input is treated as a **standalone case** without further guidance. This aligns with zero-shot tasks where the model makes decisions based on its current context.
+
+---
+
+## **Summary of Methods Used**  
+- **Few-shot Prompting**: Used in prompts that involve matching citation texts with examples to guide behavior.  
+- **Zero-shot Prompting**: Used for individual input cases without requiring additional in-context feedback.  
+- **In-context Learning**: Applied where the model adapts patterns based on context within the prompt (e.g., support, oppose, or no match).  
+
+This structured approach ensures the model can handle nuanced relationships between reference texts and citation statements, improving the accuracy and relevance of fact-checking efforts.
