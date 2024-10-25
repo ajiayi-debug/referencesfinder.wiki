@@ -1,11 +1,23 @@
-# Agentic search agent (experimental for now)
-As the number of useful papers returned depends on how accurate the keyword search is, I suggested an agentic search agent (in progress). In this system, there will be an evaluator (GPT 4o) and a Keyword Generator (GPT 4o). 
+# **Agentic Search Agent (Experimental for Now)**
 
-## **How it Works**
+As the number of useful papers returned depends heavily on the **accuracy of the keyword search**, I proposed an **agentic search agent** (currently in progress). 
+
+### **How the Agentic Search System Works**  
+In this system, there are two core components:  
+1. **Evaluator Agent (GPT-4o)**  
+2. **Keyword Generator Agent (GPT-4o)**  
+
+The **Evaluator Agent** monitors the performance of the search by evaluating the **relevance of retrieved papers**. If the keywords used in the search are found to be ineffective (based on the output confidence scores), the **Evaluator Agent** triggers the **Keyword Generator Agent** to **reformulate the keywords** for a better search in the next iteration. 
+
+This iterative process ensures that more **accurate and relevant papers** are retrieved over time by continuously **refining the keyword searches**.
+
+---
+
+## **Evaluator and Keyword Generator Workflow**
 
 1) **Threshold Check for Retriever-Siever-Classifier-Ranker Agent:**  
-   - If the **top output** from the **Retriever, Siever, Classifier, and Ranker agent** has a **confidence score below 70 out of 100** (you can tune this) for the **'Support' classification** across all retrieved papers for a given statement:  
-     - This means **none of the chunks** from the retrieved papers achieved a **support confidence score above 70** (you can tune this), indicating that the **papers selected were poorly matched** to the statement due to **ineffective keyword searches**.  
+   - If the **top output** from the **Retriever, Siever, Classifier, and Ranker agent** has a **confidence score below 70 out of 100** (this threshold is adjustable) for the **'Support' classification** across all retrieved papers for a given statement:  
+     - This means **none of the chunks** from the retrieved papers achieved a **support confidence score above 70**, indicating that the **papers selected were poorly matched** to the statement due to **ineffective keyword searches**.  
    **OR**  
    - If **no relevant papers** were found for the statement,  
 
