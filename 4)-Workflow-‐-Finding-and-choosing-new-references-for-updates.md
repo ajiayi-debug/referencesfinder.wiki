@@ -54,7 +54,7 @@ From the returned metadata, we download any papers that are freely accessible fo
 
 # Choosing new references for updates
 
-To determine if the new papers are suitable for updating the main article, we use a similar approach as with existing references by employing a **semi-agentic RAG system and semantic chunking**. However, given the higher volume of papers to process, I encountered API rate limits and implemented optimizations using parallel API calls via asyncio and threading.
+To determine if the new papers are suitable for updating the main article, we use a similar approach as with existing references by employing **semantic chunking**. However, given the higher volume of papers to process, I encountered API rate limits and implemented optimizations using parallel API calls via asyncio and threading.
 
 # Chunking of new papers
 
@@ -81,6 +81,11 @@ Running multiple processes in parallel sometimes triggered rate limit errors. To
 
 # Retrieving, Sieving, classifying and ranking chunks
 
+We use a similar approach as with existing references by employing a **semi-agentic RAG system**. However, I also encountered API rate limits and implemented optimizations using parallel API calls via asyncio and threading due to GPT 4o being extensively used.
+
 **Retrieving and Sieving:**  All chunks are compared to the statement that cited their reference article and if they support or oppose the statement, they are retrieved (selected) and further sieving is done to remove noise in these chunks
 
-**Classification:**
+**Classification:** For chunks that are retrieved and sieved, it will be classified based on whether it oppose or support the statement. This is done as there can be contradictory reference papers that can provide valuable insights and it can require statements to be edited
+
+**Ranking:** In order to output the top 5 best retrieved and sieved chunks for each support/oppose classification, we will need to provide a confidence score on how much the retrieved and sieved chunk supports/oppose the statement. 
+
