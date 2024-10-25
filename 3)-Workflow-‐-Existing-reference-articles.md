@@ -36,6 +36,11 @@ The following prompt was used:
 You are a reference fact checker. You check if the text contents can be found in the PDF. If yes, you highlight the information in the PDF.​
 ```
 
+#### **Prompt Method Used:**  
+- **Zero-shot Prompting**:  
+  This prompt offers clear instructions to perform **fact checking on PDFs** without examples. It requires GPT-4o to identify and highlight relevant content directly within the PDF.
+
+
 
 The results were promising, with GPT-4o accurately identifying semantically similar text. However, after expert review, some shortcomings emerged:
 1. **Missed Information:** GPT-4o occasionally missed important details, limiting the completeness of the retrieved content.
@@ -102,6 +107,12 @@ After testing, we found that **GPT-4o’s re-ranking closely aligned with human 
 ```
 You are a semantic ranker. You rank the list according to how semantically similar the text in the list is to the text for comparison. You output the rank of the list as a list of indexes ONLY like [0,2,3,4,5,1]. Make sure your max index is length of list - 1.
 ```
+#### **Prompt Method Used:**  
+- **Zero-shot Prompting**:  
+  This is a **task-specific prompt without examples**. It directly instructs the model on what to do (rank by similarity and output the list of indexes). The model must infer the ranking logic based solely on the instructions.
+
+- **Structured Instruction Prompting**:  
+  The use of clear, structured instructions ensures the model understands how to process the input, avoiding ambiguity. 
 
 
 GPT-4o also identified and down-ranked chunks that were not semantically relevant, even when their cosine similarity scores were deceptively high (due to repeated patterns in the text). After re-ranking, we selected the **top 3 most semantically similar chunks** for each citation statement, which were validated by expert review as a reliable workflow (currently under final vetting).
@@ -147,6 +158,9 @@ The **`Reference identified by GPT-4o in chunk`** column was generated using the
 ```
 Extract the sentence or sentences in the abstract that is most semantically similiar to the reference.
 ```
+#### **Prompt Method Used:**  
+- **Zero-shot Prompting**:  
+  This prompt gives clear, simple instructions with **no examples** provided. It relies on GPT-4o’s ability to understand the task without prior contextual input.
 
 
 This column was intended to further refine the chunks by extracting specific sentences closely aligned with the citation statement, making the response more concise. However, we found that this pruning method caused important contextual details to be excluded from the final output, reducing the completeness of the answer. 
@@ -296,6 +310,14 @@ In this case, the 'Reference Article Text' discusses lactase persistence and a g
 Output ONLY the extraction. (the quoted texts after Output: in examples shown).
 
 ```
+
+#### **Prompt Method Used:**  
+- **Few-shot Prompting**:  
+  This prompt provides **examples** (matching and non-matching cases) to demonstrate expected behavior to the model. It helps GPT-4o generalize to new scenarios by learning the task’s complexity from those examples.
+
+- **In-context Learning**:  
+  The model learns the pattern of **semantic comparison and extraction** based on examples provided in the prompt. This enables better performance in matching citations to references based on conceptual similarity.
+
 
 ### Diagram of workflow 
 <img width="582" alt="Screenshot 2024-10-24 at 4 16 57 PM" src="https://github.com/user-attachments/assets/2224e08e-b344-4ad5-bfd5-c77ec18f4cbf">
