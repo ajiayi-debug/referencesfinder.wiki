@@ -56,7 +56,7 @@ From the returned metadata, we download any papers that are freely accessible fo
 
 To determine if the new papers are suitable for updating the main article, we use a similar approach as with existing references by employing a **semi-agentic RAG system and semantic chunking**. However, given the higher volume of papers to process, I encountered API rate limits and implemented optimizations using parallel API calls via asyncio and threading.
 
-## Chunking of new papers
+# Chunking of new papers
 
 The chunking process for new papers mirrors that of the existing references, ensuring consistency in data retrieval and storage.
 
@@ -79,4 +79,8 @@ Running multiple processes in parallel sometimes triggered rate limit errors. To
 * Implemented try-catch blocks to catch exceptions.
 * Retried the API calls after the recommended wait time, as indicated by the error message.
 
-This approach enables efficient management of academic content updates, ensuring that new references are integrated smoothly with minimal manual intervention.
+# Retrieving, Sieving, classifying and ranking chunks
+
+**Retrieving and Sieving:**  All chunks are compared to the statement that cited their reference article and if they support or oppose the statement, they are retrieved (selected) and further sieving is done to remove noise in these chunks
+
+**Classification:**
