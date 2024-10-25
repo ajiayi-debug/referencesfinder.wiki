@@ -185,14 +185,7 @@ Below are the challenges faced and the solutions implemented to ensure smooth ex
 - **Cache Integration for Resilience:** Introduced a **local cache** to store intermediate results from previous calls. If an API timeout occurs, the cached data is used to proceed without re-calling the API, ensuring the process completes successfully.
 
 ---
+## Diagram of workflow
 
-##### **3. Improving Classification Accuracy and Stability in the Integrated Step**  
-**Issue:**  
-- Inconsistent responses from the API caused occasional misclassification between **‘support’** and **‘oppose’**.
-
-**Solution:**  
-- **Hybrid Confidence Thresholds:** Added confidence thresholds to flag uncertain classifications for manual review, reducing the impact of occasional inconsistencies.
-- **Input Pre-Processing:** Introduced structured **input validation** to ensure that noisy or malformed inputs do not affect classification accuracy. This includes cleaning redundant tokens or ensuring text alignment before sending it to the API.
-
----
+<img width="740" alt="Screenshot 2024-10-25 at 3 09 16 PM" src="https://github.com/user-attachments/assets/9dcbe1fc-06d6-4b28-908a-fb92b33088f7">
 
