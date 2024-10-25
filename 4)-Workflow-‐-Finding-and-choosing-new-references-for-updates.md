@@ -83,9 +83,52 @@ Running multiple processes in parallel sometimes triggered rate limit errors. To
 
 We use a similar approach as with existing references by employing a **semi-agentic RAG system**. However, I also encountered API rate limits and implemented optimizations using parallel API calls via asyncio and threading due to GPT 4o being extensively used.
 
+## Retriever, Siever, Classifier and Ranker agent (all in one solution through prompt engineering) 
+
 **Retrieving and Sieving:**  All chunks are compared to the statement that cited their reference article and if they support or oppose the statement, they are retrieved (selected) and further sieving is done to remove noise in these chunks
 
 **Classification:** For chunks that are retrieved and sieved, it will be classified based on whether it oppose or support the statement. This is done as there can be contradictory reference papers that can provide valuable insights and it can require statements to be edited
 
 **Ranking:** In order to output the top 5 best retrieved and sieved chunks for each support/oppose classification, we will need to provide a confidence score on how much the retrieved and sieved chunk supports/oppose the statement. 
 
+These steps are all done by **A** agent with the following prompt:
+```
+Compare the ‘Reference Article Text’ (which is a chunk of the reference article) to the ‘Text Referencing The Reference Article’ (which cites the reference article). Identify which parts of the ‘Reference Article Text’ are being cited, referenced, or opposed by the ‘Text Referencing The Reference Article.’ Additionally, assign a confidence score (0-100) to each comparison and place it in brackets next to ‘Support’ or ‘Oppose’ if any part of the text 'Support' or 'Oppose' the ‘Text Referencing The Reference Article’.
+
+By ‘citing’ or ‘referencing,’ we mean that the ‘Text Referencing The Reference Article’ refers to, aligns with, or supports the information, facts, or concepts in the ‘Reference Article Text.’ The match can be direct, paraphrased, or conceptually similar.
+
+By ‘opposing,’ we mean that the ‘Text Referencing The Reference Article’ provides a viewpoint or information that contradicts or challenges the information in the ‘Reference Article Text.’
+
+ Guidelines:
+
+1.	For cited or referenced parts: Extract ALL relevant parts of the ‘Reference Article Text’ that are referenced. Start with ‘Support ([Confidence Score]):’.
+2.	For opposing parts: Extract ALL relevant parts of the ‘Reference Article Text’ that are opposed. Start with ‘Oppose ([Confidence Score]):’.
+3.	If no match exists, respond with ‘no’.
+
+Example Outputs with Confidence Scores:
+
+Supporting Example:
+Input:
+'Reference Article Text: Bacterial fermentation of lactose produces gases like hydrogen, methane, and CO2, impacting GI function.'
+'Text Referencing The Reference Article: Fermentation of lactose in the gut leads to gas production, causing bloating.'
+Output:
+'Support (90): Bacterial fermentation of lactose produces gases like hydrogen, methane, and CO2, impacting GI function.'
+
+
+Opposing Example:
+Input:
+'Reference Article Text: “Lactose intolerance affects around 70 percent of the population.'
+'Text Referencing The Reference Article: “Recent studies indicate lactose intolerance affects a small proportion of the population.'
+Output:
+'Oppose (85): Lactose intolerance affects around 70 percent of the population.'
+
+
+Non-Matching Case:
+Input:
+'Reference Article Text: “Lactase persistence is common among Northern Europeans.'
+'Text Referencing The Reference Article: “Fermentation of lactose produces gas.'
+Output:
+'no'
+
+Output ONLY the quoted texts after Output: in examples shown.
+```
