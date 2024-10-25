@@ -184,6 +184,9 @@ Below are the challenges faced and the solutions implemented to ensure smooth ex
 - **Non-blocking Retry Mechanism:** Implemented **non-blocking retries** to allow the step to continue smoothly in case of an API failure, without restarting the entire workflow.
 - **Cache Integration for Resilience:** Introduced a **local cache** to store intermediate results from previous calls. If an API timeout occurs, the cached data is used to proceed without re-calling the API, ensuring the process completes successfully.
 
+# Presentation
+The final output will present the top 5 chunks of each support and oppose classification based on the confidence score given by the Retriever, Siever, Classifier and Ranker agent.
+
 ---
 ## Diagram of workflow
 
