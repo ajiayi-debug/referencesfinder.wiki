@@ -46,6 +46,14 @@ We use the following elements for querying new papers:
    Output the keyword searches as a list of strings ONLY in the format: ['lactase activity restoration', 'lactase activity recovery', ...]
 ```
 
+##### **Prompt Method Used:**  
+- **Few-shot Prompting:**  
+  This prompt provides both **examples of input and expected output**, guiding the model in generating relevant keyword searches. This approach helps the model generalize the task more effectively to new inputs by learning from the provided example.
+
+- **Structured Instruction Prompting:**  
+  The prompt gives **clear instructions** on how to combine keywords and format the output as a list of strings. This ensures that the output is coherent and aligned with the intended use.
+
+
 2) **Querying the Semantic Scholar API**:
 We pass the generated keywords, the reference article name, and the publication date to the Semantic Scholar API. The search is restricted to papers published in or after the year of the original article to avoid returning the same reference. The API returns metadata for relevant papers.
 
