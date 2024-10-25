@@ -110,7 +110,8 @@ GPT-4o also identified and down-ranked chunks that were not semantically relevan
 
 ### **Experimental Workflow Overview**
 
-<img width="831" alt="Screenshot 2024-10-24 at 3 06 13 PM" src="https://github.com/user-attachments/assets/cfe3d0cf-484a-45e0-a11b-6c562d591674">
+<img width="629" alt="Screenshot 2024-10-25 at 12 37 46 PM" src="https://github.com/user-attachments/assets/9b8c6743-36c1-41c4-b995-c681f43f32ac">
+
 
 
 1. **Semantic Chunking:** 
