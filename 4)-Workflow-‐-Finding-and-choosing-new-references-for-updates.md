@@ -39,14 +39,14 @@ We use the following elements for querying new papers:
 - **Reference text in main article** (statement from the article)  
 - **Date** (year the existing article was published)
 
-1. **Generating Keywords**:  
+## **1. Generating Keywords**:  
    Using **GPT-4o**, we generate keywords from the reference text with this prompt:
 ```
    What are the keywords in terms of topics for the Text? Use the keywords to write keyword searches based on the keywords identified from the Text. Combine keywords if you think they relate to each other. 
    Output the keyword searches as a list of strings ONLY in the format: ['lactase activity restoration', 'lactase activity recovery', ...]
 ```
 
-##### **Prompt Method Used:**  
+### **Prompt Method Used:**  
 - **Few-shot Prompting:**  
   This prompt provides both **examples of input and expected output**, guiding the model in generating relevant keyword searches. This approach helps the model generalize the task more effectively to new inputs by learning from the provided example.
 
@@ -54,10 +54,10 @@ We use the following elements for querying new papers:
   The prompt gives **clear instructions** on how to combine keywords and format the output as a list of strings. This ensures that the output is coherent and aligned with the intended use.
 
 
-2) **Querying the Semantic Scholar API**:
+## **2. Querying the Semantic Scholar API**:
 We pass the generated keywords, the reference article name, and the publication date to the Semantic Scholar API. The search is restricted to papers published in or after the year of the original article to avoid returning the same reference. The API returns metadata for relevant papers.
 
-3) **Downloading Papers**:
+## **3. Downloading Papers**:
 From the returned metadata, we download any papers that are freely accessible for further analysis.
 
 # Choosing new references for updates
