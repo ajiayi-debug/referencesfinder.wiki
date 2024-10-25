@@ -8,7 +8,7 @@ Currently, users must provide reference articles (due to paywall restrictions), 
 
 ## **Embedding**
 
-To store multiple reference articles, their content must be embedded and stored in a vector database. We used **text-embedding-ada-003** , a state-of-the-art embedding model from OpenAI known for its compatibility with other OpenAI tools. Chunking was required for embedding, as some articles exceeded the model’s token limit. 
+To store multiple reference articles, their content must be embedded and stored in a vector database. We used **text-embedding-003-large** , a state-of-the-art embedding model from OpenAI known for its compatibility with other OpenAI tools. Chunking was required for embedding, as some articles exceeded the model’s token limit. 
 
 The following experiments were conducted to determine the optimal chunking strategy.
 
