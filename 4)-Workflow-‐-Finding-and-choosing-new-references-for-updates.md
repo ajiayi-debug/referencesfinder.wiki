@@ -146,3 +146,45 @@ Output ONLY the quoted texts after Output: in examples shown.
 
 ---
 
+### **How API Issues Were Solved for the Retriever-Siever-Classifier-Ranker Step**
+
+#### **Overview of the Problem**  
+The **retriever, siever, classifier, and ranker** operations were designed to function as **one integrated step** within a single prompt. This step performs chunk retrieval, filtering, classification (support/oppose), and ranking with **one API call** for each execution. However, intermittent API issues caused **401 authentication errors, timeouts, and occasional data inconsistencies**, impacting the workflow’s stability and accuracy.
+
+Below are the challenges faced and the solutions implemented to ensure smooth execution for the **entire integrated step**.
+
+---
+
+#### **Challenges and Solutions**
+
+##### **1. Handling Authentication Errors and Token Expiry Issues**  
+**Issue:**  
+- **401 errors** occurred inconsistently, even after refreshing tokens, causing the entire step to fail mid-process.
+
+**Solution:**  
+- **Automated Token Refresh Logic:** Implemented a mechanism to **refresh tokens proactively** before expiry. This ensures that each API call within the integrated step uses a valid token, avoiding mid-process authentication failures.
+- **Backoff with Retry Mechanism:** Added an **exponential backoff and retry system** to manage rate limits gracefully. If the API returns a 401 or timeout, the system retries after a progressively longer delay, minimizing disruptions.
+
+---
+
+##### **2. Mitigating API Timeouts and Ensuring Step Completion**  
+**Issue:**  
+- Long-running requests caused **timeouts**, interrupting the integrated step and preventing complete processing.
+
+**Solution:**  
+- **Optimized Request Payload:** Reduced the size of input data sent in the API call to minimize processing time and lower the risk of timeouts.  
+- **Non-blocking Retry Mechanism:** Implemented **non-blocking retries** to allow the step to continue smoothly in case of an API failure, without restarting the entire workflow.
+- **Cache Integration for Resilience:** Introduced a **local cache** to store intermediate results from previous calls. If an API timeout occurs, the cached data is used to proceed without re-calling the API, ensuring the process completes successfully.
+
+---
+
+##### **3. Improving Classification Accuracy and Stability in the Integrated Step**  
+**Issue:**  
+- Inconsistent responses from the API caused occasional misclassification between **‘support’** and **‘oppose’**.
+
+**Solution:**  
+- **Hybrid Confidence Thresholds:** Added confidence thresholds to flag uncertain classifications for manual review, reducing the impact of occasional inconsistencies.
+- **Input Pre-Processing:** Introduced structured **input validation** to ensure that noisy or malformed inputs do not affect classification accuracy. This includes cleaning redundant tokens or ensuring text alignment before sending it to the API.
+
+---
+
