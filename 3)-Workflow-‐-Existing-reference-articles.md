@@ -19,7 +19,7 @@ The following experiments were conducted to determine the optimal chunking strat
 In this approach, chunking was applied only when an article exceeded the token limit of **text-embedding-ada-003-large**, following guidelines from the [Azure OpenAI embedding tutorial](https://learn.microsoft.com/en-us/azure/ai-services/openai/tutorials/embeddings?tabs=python-new%2Ccommand-line&pivots=programming-language-python). (original embedding model used in the tutorial was **text-embedding-ada-002**
 
 However, this method failed for the following reasons:
-1. **Low Cosine Similarity:** The similarity scores between individual chunks and the corresponding statements were low, indicating that the chunks contained too much irrelevant information (noise). This is because a chunk will most likely have texts that are differing in semantic meaning since it is large (around 8190 tokens).
+1. **Low Cosine Similarity:** The similarity scores between individual chunks and the corresponding statements were low, (<0.5) indicating that the chunks contained too much irrelevant information (noise). This is because a chunk will most likely have texts that are differing in semantic meaning since it is large (around 8190 tokens).
 2. **Inaccurate Top Results:** Even the highest-scoring chunks did not match the semantic meaning of the statement (e.g., retrieving citation pages with no relevant content).
 3. **Summarization Limitation:** Azure's tutorial relied on summaries for embedding, which is not suitable for our use case, as we need detailed comparisons between the main text and reference article.
 
