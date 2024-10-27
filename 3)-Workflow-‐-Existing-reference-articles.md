@@ -60,7 +60,7 @@ To ensure meaningful retrieval, the chunks must be semantically cohesive—each 
 3. **[Aurelio Labs Semantic Chunker](https://github.com/aurelio-labs/semantic-chunkers?tab=readme-ov-file):** An open-source, statistically-driven chunker that splits text based on cosine similarity thresholds between consecutive sentences.
 
 As the second chunker was not available to me, I experimented with chunker 1 and 3 and decided to use chunker 3. 
-**Note: I actually did write a script to test the two chunkers but I have since lost the script and will have to re-write it again in the near future if I have time. The following results were according to my (lost) test.**
+**Note: I actually did write a script to test the two chunkers but I have since lost the script and will have to re-write it again in the near future if I have time. However, the results of the test did favour Aurelio Lab’s semantic chunker.**
 
 #### **Why Aurelio Labs' Statistical Chunker Was Chosen**
 
