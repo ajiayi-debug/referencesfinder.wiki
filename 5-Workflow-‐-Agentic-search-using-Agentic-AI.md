@@ -20,19 +20,26 @@ To improve the **accuracy of keyword search and relevance of returned papers**, 
 
 ## How the Agentic Search Agent Works  
 
-This system uses two core components:  
+This system uses three core components:  
 1. **Evaluator Agent**  
 2. **Keyword Generator Agent**  
-
+3. **Searching for new papers (same workflow as previous step)
 The **Evaluator Agent** assesses the relevance of retrieved papers, based on their alignment with a given query. If results are unsatisfactory, it signals the **Keyword Generator Agent** to revise the search terms, improving accuracy iteratively.
 
-### Workflow
+### Diagram of agent interactions
+
+![image](https://github.com/user-attachments/assets/1d07ebb2-ff8a-40a0-a931-22c0e73a207f)
+
+
+### Workflow of agent interactions
 
 1. **Threshold Check:**  
-   - When the **Retriever-Siever-Classifier-Ranker agent** retrieves papers, it assigns a **confidence score** to each based on relevance. If no results exceed a set threshold (e.g., 70/100 for "Support" classification) or if no relevant papers are found, the **Evaluator Agent** is triggered.
+
+When the **Retriever-Siever-Classifier-Ranker agent** retrieves papers, it assigns a **confidence score** to each based on relevance based on sentiment (positive/negative). These confidence scores are then used to get the top 5 sieved chunks for each statement for each paper for each sentiment. If no results exceed a set threshold (e.g., 70/100) for "Support" classification for all papers of a statement or if no relevant papers are found for a statement, the **Evaluator Agent** is triggered.
 
 2. **Prompt Refinement by Evaluator Agent:**  
-   - The Evaluator refines the **Keyword Generator’s prompt** to produce more precise keywords. It outputs a new, optimized prompt that instructs the Keyword Generator to generate more relevant search terms.
+
+The Evaluator refines the **Keyword Generator’s prompt** to produce more precise keywords. It outputs a new, optimized prompt that instructs the Keyword Generator to generate more relevant search terms.
 
 ### Evaluator Agent’s Prompt for Keyword Generator
 
@@ -53,8 +60,6 @@ Here are guidelines for the new prompt:
 Your task: Generate the new improved prompt with these improvements in mind. The new prompt should replace or build upon the old one. ONLY OUTPUT THE NEWLY GENERATED PROMPT AND NOTHING ELSE
 ```
 
----
 
-This **iterative approach** ensures that each search cycle returns progressively more accurate and relevant papers, enhancing the overall quality of keyword-driven research.
 
 
