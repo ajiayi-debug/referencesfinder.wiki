@@ -190,5 +190,5 @@ The final output will present the top 5 chunks of each support and oppose classi
 ---
 ## Diagram of workflow
 
-![image](https://github.com/user-attachments/assets/5b487482-b25e-4bee-8724-7fcdc90985f5)
+![image](https://github.com/user-attachments/assets/915b36f9-d056-4cc2-923e-f31ae490659d)
 
