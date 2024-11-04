@@ -62,6 +62,17 @@ Here are guidelines for the new prompt:
 Your task: Generate the new improved prompt with these improvements in mind. The new prompt should replace or build upon the old one. ONLY OUTPUT THE NEWLY GENERATED PROMPT AND NOTHING ELSE
 ```
 
+#### **Prompt Method Used:**  
+- **Meta-Prompting (Self-Reflective Prompting):**  
+  This prompt method involves directing the AI to **evaluate and improve upon a previous prompt**. By providing the old prompt and asking the model to enhance it, the AI reflects on areas that need improvement, such as clarity, specificity, and alignment with the task’s objective, leading to a refined and more effective prompt.
+
+- **Goal-Driven Optimization Prompting:**  
+  The prompt includes **specific goals and guidelines** that the new prompt should achieve, such as focusing on nouns and central concepts. These instructions ensure that the output aligns closely with the task’s objectives and captures the essence of the statements effectively.
+
+- **Structured Instruction Prompting:**  
+  The prompt offers **detailed, step-by-step guidance** for creating the new prompt, such as excluding generic words, ensuring uniqueness, and structuring keywords in a readable format. This structured approach helps the AI produce output that is both precise and aligned with the desired format and tone.
+
+
 # **Overall Workflow (Agentic Loop)**
 
 ![Overall Workflow (Agentic Loop)](https://github.com/user-attachments/assets/233603ac-8a25-4e1b-b445-75a2e3ca71f3)
