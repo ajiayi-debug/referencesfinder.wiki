@@ -8,41 +8,43 @@ To improve the **accuracy of keyword search and relevance of returned papers**, 
 
 **Agentic AI** refers to systems capable of **independent decision-making** and **goal-directed actions** based on real-time feedback. Unlike traditional AI that relies on predefined instructions, **agentic AI adapts dynamically to improve performance with minimal human intervention**.
 
-### Core Attributes of Agentic AI:
+### Core Attributes of Agentic AI
 
-1. **Autonomous Decision-Making:** Acts independently, adjusting actions based on observed outcomes.
-2. **Goal-Driven Behavior:** Continuously refines processes (e.g., keyword searches) to meet objectives.
-3. **Adaptability and Self-Improvement:** Learns from errors, iteratively improving task performance.
-4. **Collaborative Agents:** Works alongside other agents to streamline complex workflows.
-5. **Minimal Human Involvement:** Operates independently, involving humans only for critical decisions.
+1. **Autonomous Decision-Making**: Acts independently, adjusting actions based on observed outcomes.
+2. **Goal-Driven Behavior**: Continuously refines processes (e.g., keyword searches) to meet objectives.
+3. **Adaptability and Self-Improvement**: Learns from errors, iteratively improving task performance.
+4. **Collaborative Agents**: Works alongside other agents to streamline complex workflows.
+5. **Minimal Human Involvement**: Operates independently, involving humans only for critical decisions.
 
 ---
 
-## How the Agentic Search Agent Works  
+## How the Agentic Search System Works  
 
-This system uses three core components:  
+This system uses four core components:  
 1. **Evaluator Agent**  
 2. **Keyword Generator Agent**  
-3. **Searching for new papers (same workflow as previous step)
-The **Evaluator Agent** assesses the relevance of retrieved papers, based on their alignment with a given query. If results are unsatisfactory, it signals the **Keyword Generator Agent** to revise the search terms, improving accuracy iteratively.
+3. **Paper Search and Evaluation**: Searches for new papers and assesses them, following the workflow [outlined here](https://github.com/ajiayi-debug/referencesfinder/wiki/4-Workflow-%E2%80%90-Finding-and-choosing-new-references-for-updates).
+4. **Iterative Refinement Loop**: Repeats steps 1-3 if new papers found are unsatisfactory (limited to 3 loops to prevent infinite cycles).
 
-### Diagram of agent interactions
+---
 
-![image](https://github.com/user-attachments/assets/1d07ebb2-ff8a-40a0-a931-22c0e73a207f)
+## Agentic Search Agents (Steps 1 and 2)
 
+The **Evaluator Agent** assesses the relevance of retrieved papers based on their alignment with a given query. If results are unsatisfactory, it signals the **Keyword Generator Agent** to revise the search terms, improving accuracy iteratively.
 
-### Workflow of agent interactions
+### Diagram of Agent Interactions
 
-1. **Threshold Check:**  
+![Diagram of Agent Interactions](https://github.com/user-attachments/assets/1d07ebb2-ff8a-40a0-a931-22c0e73a207f)
 
-When the **Retriever-Siever-Classifier-Ranker agent** retrieves papers, it assigns a **confidence score** to each based on relevance based on sentiment (positive/negative). These confidence scores are then used to get the top 5 sieved chunks for each statement for each paper for each sentiment. If no results exceed a set threshold (e.g., 70/100) for "Support" classification for all papers of a statement or if no relevant papers are found for a statement, the **Evaluator Agent** is triggered.
+### Workflow of Agent Interactions
 
-2. **Prompt Refinement by Evaluator Agent:**  
+1. **Threshold Check**  
+   - The **Retriever-Siever-Classifier-Ranker agent** retrieves papers and assigns a **confidence score** to each based on relevance and sentiment (positive/negative). Top 5 chunks for each statement and sentiment are selected. If no chunk within the "Support" classification for **a statement** exceeds the threshold (e.g., 70/100), or if no relevant papers are found, the **Evaluator Agent** is triggered.
 
-The Evaluator refines the **Keyword Generator’s prompt** to produce more precise keywords. It outputs a new, optimized prompt that instructs the Keyword Generator to generate more relevant search terms.
+2. **Prompt Refinement by Evaluator Agent**  
+   - The Evaluator refines the **Keyword Generator’s prompt** to produce more precise keywords. It outputs a new, optimized prompt that instructs the Keyword Generator to generate more relevant search terms.
 
 ### Evaluator Agent’s Prompt for Keyword Generator
-
 ```
 You are an advanced prompt-tuning agent. Your task is to craft a new, improved prompt to extract precise and meaningful keywords from text-based statements. Below is the old prompt I used, which did not perform well:
 OLD_PROMPT:
@@ -59,6 +61,13 @@ Here are guidelines for the new prompt:
 
 Your task: Generate the new improved prompt with these improvements in mind. The new prompt should replace or build upon the old one. ONLY OUTPUT THE NEWLY GENERATED PROMPT AND NOTHING ELSE
 ```
+
+# **Overall Workflow (Agentic Loop)**
+
+![image](https://github.com/user-attachments/assets/233603ac-8a25-4e1b-b445-75a2e3ca71f3)
+
+
+
 
 
 
