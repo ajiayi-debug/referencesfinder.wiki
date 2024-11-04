@@ -40,7 +40,7 @@ We use the following elements for querying new papers:
 - **Date** (year the existing article was published)
 
 ## **1. Generating Keywords**:  
-   Using **GPT-4o**, we generate keywords from the reference text with this prompt:
+   Using **GPT-4o**, we generate keywords from the reference text with a **Keyword Generator Agent** with this prompt (take note this agent is used in agentic search process):
 ```
    What are the keywords in terms of topics for the Text? Use the keywords to write keyword searches based on the keywords identified from the Text. Combine keywords if you think they relate to each other. 
    Output the keyword searches as a list of strings ONLY in the format: ['lactase activity restoration', 'lactase activity recovery', ...]
