@@ -58,6 +58,3 @@ Your task: Generate the new improved prompt with these improvements in mind. The
 This **iterative approach** ensures that each search cycle returns progressively more accurate and relevant papers, enhancing the overall quality of keyword-driven research.
 
 
----
-
-This **iterative approach** ensures that each search cycle returns progressively more accurate and relevant papers, enhancing the overall quality of keyword-driven research.
