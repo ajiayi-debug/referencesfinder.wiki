@@ -69,19 +69,19 @@ To determine if the new papers are suitable for updating the main article, we us
 The chunking process for new papers mirrors that of the existing references, ensuring consistency in data retrieval and storage.
 
 ### Issues faced with api
-1)**Token Refresh Errors (401)**:
+1) **Token Refresh Errors (401)**:
 
 As the Azure OpenAI token refreshes every hour, I often faced token expiration issues during long-running processes. I resolved this by:
 * Automatically refreshing the token before the hour mark.
 * Pausing processes during token refresh to prevent errors.
 
-2)**Long Processing Times**:
+2) **Long Processing Times**:
 
 The entire chunking process could take up to six hours, leading to pauses or failures. To mitigate this, I:
 * Ran the embedding process in batches.
 * Leveraged asyncio for parallel execution to reduce waiting times. Even with these optimizations, this method is still significantly faster than manual human efforts.
 
-3)**Rate Limit Errors (429)**:
+3) **Rate Limit Errors (429)**:
 
 Running multiple processes in parallel sometimes triggered rate limit errors. To handle this, I:
 * Implemented try-catch blocks to catch exceptions.
