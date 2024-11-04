@@ -64,7 +64,7 @@ Your task: Generate the new improved prompt with these improvements in mind. The
 
 # **Overall Workflow (Agentic Loop)**
 
-![image](https://github.com/user-attachments/assets/233603ac-8a25-4e1b-b445-75a2e3ca71f3)
+![Agentic Loop Diagram](https://github.com/user-attachments/assets/233603ac-8a25-4e1b-b445-75a2e3ca71f3)
 
 
 
