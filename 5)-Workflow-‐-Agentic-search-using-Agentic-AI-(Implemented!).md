@@ -1,6 +1,6 @@
-# **Agentic Search Agent (Experimental for Now)**
+# **Agentic Search Agent**
 
-As the number of useful papers returned depends heavily on the **accuracy of the keyword search**, I proposed an **agentic search agent** (currently in progress). 
+As the number of useful papers returned depends heavily on the **accuracy of the keyword search**, I proposed an **agentic search agent**
 
 ---
 
