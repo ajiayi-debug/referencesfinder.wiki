@@ -52,3 +52,20 @@ This iterative process ensures that more **accurate and relevant papers** are re
    - The **Evaluator Agent** takes the original prompt used by the **Keyword Generator agent** and **re-formulates it** to generate **more accurate and precise keywords**.  
    - These **new keywords** improve the quality of the search, leading to the retrieval of **better-matched papers** in the next iteration.
 
+### Evaluator prompt
+```
+You are an advanced prompt-tuning agent. Your task is to craft a new, improved prompt to extract precise and meaningful keywords from text-based statements. Below is the old prompt I used, which did not perform well:
+    OLD_PROMPT:
+    {old_prompt}
+    Your new prompt should outperform the old one by being clearer, more specific, and more aligned with the task objective. Focus on improving the clarity and specificity, reducing ambiguity, and ensuring that the extracted keywords are concise and representative of the key concepts. Include any necessary constraints, instructions, or formatting rules to improve the output.
+
+    Here are guidelines for the new prompt:
+
+        1.	Goal: The new prompt should ensure keywords capture the essence of the statements, focusing on nouns, named entities, and concepts central to the meaning.
+        2.	Style/Tone: Make it precise and instruction-driven.
+        3.	Constraints: If helpful, specify the number of keywords, exclude generic words, and ensure uniqueness in the results.
+        4.	Output Format: Ensure the keywords are listed or returned in a readable and structured format.
+
+    Your task: Generate the new improved prompt with these improvements in mind. The new prompt should replace or build upon the old one. ONLY OUTPUT THE NEWLY GENERATED PROMPT AND NOTHING ELSE
+```
+
