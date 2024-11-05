@@ -39,10 +39,13 @@ The **Evaluator Agent** assesses the relevance of retrieved papers based on thei
 ### Workflow of Agent Interactions
 
 1. **Threshold Check**  
-   - The **Retriever-Siever-Classifier-Ranker agent** retrieves papers and assigns a **confidence score** to each based on relevance and sentiment (positive/negative). Top 5 chunks for each statement and sentiment are selected. If no chunk within the "Support" classification for **a statement** exceeds the threshold (pre-set to 70/100, but is adjustable by the user), or if no relevant papers are found, or if all papers found have negative sentiments (not a single chunk with positive sentiment), the **Evaluator Agent** is triggered.
+   - The **Retriever-Siever-Classifier-Ranker agent** autonomously retrieves papers and assigns a confidence score based on relevance and sentiment (positive/negative). For each statement, the top 5 chunks with sentiment alignment are selected. If no chunk meets the “Support” threshold (pre-set to 70/100 but adjustable by the user), or if only negative-sentiment papers are found, an automated process creates a database entry for these statements. This entry **automatically triggers** the Evaluator Agent to assess and refine search terms, maintaining the system's autonomous flow.
 
 2. **Prompt Refinement by Evaluator Agent**  
-   - The Evaluator refines the **Keyword Generator’s prompt** to produce more precise keywords. It outputs a new, optimized prompt that instructs the Keyword Generator to generate more relevant search terms.
+   - Once triggered, the Evaluator Agent refines the **Keyword Generator’s prompt** to generate more precise keywords. This process iteratively optimizes the keywords, enabling the agents to collaboratively improve relevance and accuracy.
+
+#### Extended Explanation on Agentic Workflow
+In this agentic workflow, each agent operates **independently** to achieve a shared goal, with minimal human intervention. The cleaning step functions as an **automated pre-processing stage** that enhances the evaluator agent’s accuracy **without disrupting its autonomy**. By maintaining the modularity of scoring, cleaning, and evaluation, the system retains its agentic structure. Each agent’s role complements the next, ensuring that the cleaned scores are seamlessly prepared for the Evaluator Agent’s task, thereby supporting goal-directed action and adaptive decision-making. This setup allows for efficient autonomy across agents, enabling them to work collaboratively toward optimal performance.
 
 ### Evaluator Agent’s Prompt for Keyword Generator
 ```
