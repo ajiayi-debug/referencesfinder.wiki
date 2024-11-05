@@ -1,5 +1,7 @@
 This project was developed to automate the process of updating existing non-branded articles on **FrieslandCampina Institute’s e-learning platform**. Each manual update of a topic costs approximately **5,000 euros**, so automating parts or the entirety of the update process can result in significant savings. With advancements in AI, many of these tasks can now be automated efficiently. Additionally, the **cost of API usage** (see [OpenAI API pricing](https://openai.com/api/pricing/)) is relatively low compared to outsourcing, making automation a cost-effective solution.
 
+
+**I will add steps to the diagram soon. For now pls hang on**
 # Diagram of **Current** workflow
 ![image](https://github.com/user-attachments/assets/a23206c4-a542-4798-9dbb-089b470e8332)
 
