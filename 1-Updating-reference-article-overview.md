@@ -3,7 +3,7 @@ This project was developed to automate the process of updating existing non-bran
 
 **I will add steps to the diagram soon. For now pls hang on**
 # Diagram of **Current** workflow
-![image](https://github.com/user-attachments/assets/a23206c4-a542-4798-9dbb-089b470e8332)
+![image](https://github.com/user-attachments/assets/f151594a-30ce-4b56-b58f-b010d20b3166)
 
 
 # Legend
