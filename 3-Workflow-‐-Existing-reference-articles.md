@@ -321,7 +321,7 @@ Output ONLY the extraction. (the quoted texts after Output: in examples shown).
 
 
 ### Diagram of workflow 
-![image](https://github.com/user-attachments/assets/357a1e3d-c0f5-460d-b68b-bcac51c92b39)
+![image](https://github.com/user-attachments/assets/9c5bfcef-7fec-4a52-8457-1a2e177552e8)
 
 ## **Checking Existing Reference Articles for Retractions or Corrections**
 
