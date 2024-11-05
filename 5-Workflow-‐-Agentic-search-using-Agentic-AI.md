@@ -39,7 +39,7 @@ The **Evaluator Agent** assesses the relevance of retrieved papers based on thei
 ### Workflow of Agent Interactions
 
 1. **Threshold Check**  
-   - The **Retriever-Siever-Classifier-Ranker agent** retrieves papers and assigns a **confidence score** to each based on relevance and sentiment (positive/negative). Top 5 chunks for each statement and sentiment are selected. If no chunk within the "Support" classification for **a statement** exceeds the threshold (pre-set to 70/100, but is adjustable by the user), or if no relevant papers are found, the **Evaluator Agent** is triggered.
+   - The **Retriever-Siever-Classifier-Ranker agent** retrieves papers and assigns a **confidence score** to each based on relevance and sentiment (positive/negative). Top 5 chunks for each statement and sentiment are selected. If no chunk within the "Support" classification for **a statement** exceeds the threshold (pre-set to 70/100, but is adjustable by the user), or if no relevant papers are found, or if all papers found have negative sentiments (not a single chunk with positive sentiment), the **Evaluator Agent** is triggered.
 
 2. **Prompt Refinement by Evaluator Agent**  
    - The Evaluator refines the **Keyword Generator’s prompt** to produce more precise keywords. It outputs a new, optimized prompt that instructs the Keyword Generator to generate more relevant search terms.
