@@ -85,7 +85,7 @@ If the evaluation confirms that sieved chunks meet the relevance threshold for a
 
 # **Overall Workflow (Agentic Loop)**
 
-![Overall Workflow (Agentic Loop)](https://github.com/user-attachments/assets/233603ac-8a25-4e1b-b445-75a2e3ca71f3)
+![image](https://github.com/user-attachments/assets/5a5a5bf9-aa48-4f49-b231-e06ffac7700a)
 
 
 
