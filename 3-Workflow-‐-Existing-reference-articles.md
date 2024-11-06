@@ -266,7 +266,8 @@ To meet the specific needs of this project, I developed a **custom semi-agentic 
 ### **Why Use a Semi-Agentic Approach?**
 The **semi-agentic RAG** fulfills the decision-making aspect of agentic systems without unnecessary complexity. It provides:
 - **Focused retrieval:** Retrieves chunks relevant to each statement without modifying queries.
-- **Efficient ranking:** Ensures that the top 5 semantically relevant chunks are returned.
+- **Efficient ranking:** Ensures ranking metrics is fixed for consistent results
+- **Avoidance of off-track responses:** By using a fixed prompt, it ensures that established parameters (instructions) remain unchanged, preventing the LLM from producing undesirable outputs that can result from prompt adjustments in a feedback loop.
 
 This custom workflow aligns with the needs of the project by preserving the integrity of original statements and improving retrieval precision.
 
