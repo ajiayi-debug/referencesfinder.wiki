@@ -223,7 +223,7 @@ To save time, this experiment was conducted with a **sample statement and a samp
 ---
 
 ### **Conclusion**
-Subdocument chunking, while theoretically useful, proved to be an **unnecessary step** for this workflow. The current approach of semantic chunking combined with cosine similarity retrieval and GPT-4o re-ranking is efficient and accurate enough without requiring page-level segmentation.
+Subdocument chunking, while theoretically useful, proved to be an **unnecessary step** for this workflow. There was no improvement in the workflow as discussed in experiment 4 in terms of accuracy and time.
 
 ## **Experiment 6: Semantic Chunking with Semi-Agentic RAG and Ranking (Current workflow)**
 
@@ -320,6 +320,15 @@ Output ONLY the extraction. (the quoted texts after Output: in examples shown).
 - **In-context Learning**:  
   The model learns the pattern of **semantic comparison and extraction** based on examples provided in the prompt. This enables better performance in matching citations to references based on conceptual similarity.
 
+
+
+### Findings
+
+Given GPT-4’s superior contextual understanding compared to cosine similarity, the retrieved chunks are of significantly higher quality in terms of semantic alignment with the statements. Additionally, the ranking process yields more accurate results, as demonstrated in previous experiments. Thus, I have chosen to adopt this method.
+
+### Conclusion
+
+While this semi-agentic approach is more computationally demanding, it offers notably higher accuracy by effectively distinguishing between noise and text that supports each statement. This leads to improved retrieval quality and relevance.
 
 ### Diagram of workflow 
 ![image](https://github.com/user-attachments/assets/9c5bfcef-7fec-4a52-8457-1a2e177552e8)
