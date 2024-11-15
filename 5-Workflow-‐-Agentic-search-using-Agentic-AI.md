@@ -20,6 +20,8 @@ To improve the **accuracy of keyword search and relevance of returned papers**, 
 
 ## How the Agentic Search System Works  
 
+** As of November 2024, I discovered that Microsoft has released a framework called [AutoGen](https://github.com/microsoft/autogen) that supports Azure OpenAI. The framework makes it easier to create and orchestrate agents, reducing lines of codes. You may want to switch the code over to AutoGen if it makes it more streamlined. ** 
+
 This system uses four core components:  
 1. **Evaluator Agent**  
 2. **Keyword Generator Agent**  
