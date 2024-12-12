@@ -149,9 +149,6 @@ Output ONLY the quoted texts after Output: in examples shown.
 - **In-context Learning**:  
   The model learns from the **examples and structure** provided, allowing it to generalize to new inputs with similar patterns of support or opposition.
 
-- **Zero-shot Elements**:  
-  Even though examples are given, each individual input is treated as a **standalone case** without further guidance. This aligns with zero-shot tasks where the model makes decisions based on its current context.
-
 ---
 
 ### **How API Issues Were Solved for the Retriever-Siever-Classifier-Ranker Step**
