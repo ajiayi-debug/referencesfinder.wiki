@@ -223,7 +223,9 @@ To save time, this experiment was conducted with a **sample statement and a samp
 ---
 
 ### **Conclusion**
-Subdocument chunking, while theoretically useful, proved to be an **unnecessary step** for this workflow. There was no improvement in the workflow as discussed in experiment 4 in terms of accuracy and time.
+Subdocument chunking, while theoretically useful, proved to be **unnecessary** for this workflow. There was no improvement in the workflow as discussed in experiment 4 in terms of accuracy and time.
+
+(As of 12/12/2024, I would like to say the conclusion is inconclusive as the the text splitting could have been tuned for better accuracy in terms of splitting by paragraph instead of page (More detailed summary, though this could lead to context loss due to connection between paragraphs disappearing.) However, due to a lack of time, I was unable to run more experiments on this method.)
 
 ## **Experiment 6: Semantic Chunking with Semi-Agentic RAG and Ranking (Current workflow)**
 
