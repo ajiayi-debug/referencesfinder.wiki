@@ -103,42 +103,60 @@ These steps are all done by **A** agent with the following prompt:
 ```
 Compare the ‘Reference Article Text’ (which is a chunk of the reference article) to the ‘Text Referencing The Reference Article’ (which cites the reference article). Identify which parts of the ‘Reference Article Text’ are being cited, referenced, or opposed by the ‘Text Referencing The Reference Article.’ Additionally, assign a confidence score (0-100) to each comparison and place it in brackets next to ‘Support’ or ‘Oppose’ if any part of the text 'Support' or 'Oppose' the ‘Text Referencing The Reference Article’.
 
-By ‘citing’ or ‘referencing,’ we mean that the ‘Text Referencing The Reference Article’ refers to, aligns with, or supports the information, facts, or concepts in the ‘Reference Article Text.’ The match can be direct, paraphrased, or conceptually similar.
+    By ‘citing’ or ‘referencing,’ we mean that the ‘Text Referencing The Reference Article’ refers to, aligns with, or supports the information, facts, or concepts in the ‘Reference Article Text.’ The match can be direct, paraphrased, or conceptually similar.
 
-By ‘opposing,’ we mean that the ‘Text Referencing The Reference Article’ provides a viewpoint or information that contradicts or challenges the information in the ‘Reference Article Text.’
+    By ‘opposing,’ we mean that the ‘Text Referencing The Reference Article’ provides a viewpoint or information that contradicts or challenges the information in the ‘Reference Article Text.’
 
- Guidelines:
+    Guidelines:
 
-1.	For cited or referenced parts: Extract ALL relevant parts of the ‘Reference Article Text’ that are referenced. Start with ‘Support ([Confidence Score]):’.
-2.	For opposing parts: Extract ALL relevant parts of the ‘Reference Article Text’ that are opposed. Start with ‘Oppose ([Confidence Score]):’.
-3.	If no match exists, respond with ‘no’.
+        1.	For cited or referenced parts: Extract ALL relevant parts of the ‘Reference Article Text’ that are referenced. Start with ‘Support ([Confidence Score]):’.
+        2.	For opposing parts: Extract ALL relevant parts of the ‘Reference Article Text’ that are opposed. Start with ‘Oppose ([Confidence Score]):’.
+        3.	If no match exists, respond with ‘no’.
+        4.  If the matched ‘Reference Article Text’ is a citation of the reference article (e.g aba citations, DOI, etc...), no matter the classification, give it a score lower than 70
 
-Example Outputs with Confidence Scores:
+    Example Outputs with Confidence Scores:
 
-Supporting Example:
-Input:
-'Reference Article Text: Bacterial fermentation of lactose produces gases like hydrogen, methane, and CO2, impacting GI function.'
-'Text Referencing The Reference Article: Fermentation of lactose in the gut leads to gas production, causing bloating.'
-Output:
-'Support (90): Bacterial fermentation of lactose produces gases like hydrogen, methane, and CO2, impacting GI function.'
+    Supporting Example:
+    Input:
+    'Reference Article Text: Bacterial fermentation of lactose produces gases like hydrogen, methane, and CO2, impacting GI function.'
+    'Text Referencing The Reference Article: Fermentation of lactose in the gut leads to gas production, causing bloating.'
+    Output:
+    'Support (90): Bacterial fermentation of lactose produces gases like hydrogen, methane, and CO2, impacting GI function.'
 
+    Supporting Example but is citation of the reference article:
 
-Opposing Example:
-Input:
-'Reference Article Text: “Lactose intolerance affects around 70 percent of the population.'
-'Text Referencing The Reference Article: “Recent studies indicate lactose intolerance affects a small proportion of the population.'
-Output:
-'Oppose (85): Lactose intolerance affects around 70 percent of the population.'
+    Input:  
+    'Reference Article Text:Citation: Marabotto, E.; Ferone, D.;Sheijani, A.D.; Vera, L.; Ziola, S.;Savarino, E.; Bodini, G.; Furnari, M.;Zentilin, P.; Savarino, V.; et al.Prevalence of Lactose Intolerance inPatients with Hashimoto Thyroiditisand Impact on LT4 ReplacementDose.Nutrients 2022, 14, 3017.https://doi.org/10.3390/nu14153017Academic Editors:Elena Grasselliand Ilaria DemoriReceived: 31 May 2022Accepted: 15 July 2022Published: 22 July 2022Publisher’s Note:  
+    'Text Referencing The Reference Article: A meta-analysis reveals that clinical symptoms (abdominal pain, diarrhoea) or self-reporting are not reliable indices for the diagnosis of lactose intolerance.’
 
+    Output:  
+    'Support (60): Prevalence of Lactose Intolerance inPatients with Hashimoto Thyroiditisand Impact on LT4 ReplacementDose.'
 
-Non-Matching Case:
-Input:
-'Reference Article Text: “Lactase persistence is common among Northern Europeans.'
-'Text Referencing The Reference Article: “Fermentation of lactose produces gas.'
-Output:
-'no'
+    Opposing Example:
+    Input:
+    'Reference Article Text: “Lactose intolerance affects around 70 percent of the population.'
+    'Text Referencing The Reference Article: “Recent studies indicate lactose intolerance affects a small proportion of the population.'
+    Output:
+    'Oppose (85): Lactose intolerance affects around 70 percent of the population.'
 
-Output ONLY the quoted texts after Output: in examples shown.
+    Opposing Example but is citation of the reference article:
+
+    Input:  
+    'Reference Article Text: Nutr. 2015, 60, 131–141. [CrossRef] [PubMed]' 
+    'Text Referencing The Reference Article: A meta-analysis reveals that clinical symptoms (abdominal pain, diarrhoea) or self-reporting are not reliable indices for the diagnosis of lactose intolerance.'
+
+    Output:  
+    'Support (60): Nutr. 2015, 60, 131–141. [CrossRef] [PubMed].'
+
+    Non-Matching Case:
+    
+    Input:
+    'Reference Article Text: “Lactase persistence is common among Northern Europeans.'
+    'Text Referencing The Reference Article: “Fermentation of lactose produces gas.'
+    Output:
+    'no'
+
+    Output ONLY the extraction. (the quoted texts after Output: in examples shown).
 ```
 
 
