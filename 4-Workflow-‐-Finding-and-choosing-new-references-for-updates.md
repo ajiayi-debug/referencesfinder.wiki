@@ -97,7 +97,7 @@ We use a similar approach as with existing references by employing a **semi-agen
 
 **Classification:** For chunks that are retrieved and sieved, it will be classified based on whether it oppose or support the statement. This is done as there can be contradictory reference papers that can provide valuable insights and it can require statements to be edited
 
-**Ranking:** In order to output the top 5 best retrieved and sieved chunks for each support/oppose classification, we will need to provide a confidence score on how much the retrieved and sieved chunk supports/oppose the statement. 
+**Ranking:** In order to output the top 5 best retrieved and sieved chunks for each support/oppose classification, we will need to provide a confidence score on how much the retrieved and sieved chunk supports/oppose the statement. We note that citations of the respective papers may contain relevant information and get selected. However, since they will not really be used for referencing, we made sure their ranking is lower.
 
 These steps are all done by **A** agent with the following prompt:
 ```
