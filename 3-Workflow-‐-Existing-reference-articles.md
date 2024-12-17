@@ -263,6 +263,9 @@ To meet the specific needs of this project, I developed a **custom semi-agentic 
 3. **Noise Removal:**  
    - The agent **removes noise** by filtering out chunks that do not add value in supporting or opposing the statement, ensuring that only relevant information is returned.
 
+4. **Confidence Scoring:**
+   - The agent ranks the chunks using a **confidence score**, with specific attention paid to citations of the respective papers to ensure their scoring is lower to prevent outputs of citations
+
 ---
 
 ### **Why Use a Semi-Agentic Approach?**
@@ -275,43 +278,63 @@ This custom workflow aligns with the needs of the project by preserving the inte
 
 The prompt used:
 ```
-Compare the 'Reference Article Text' (which is a chunk of the reference article) to the 'Text Referencing The Reference Article' (which cites the reference article). Identify which parts of the 'Reference Article Text' are being cited or referenced by the 'Text Referencing The Reference Article.' (which cites the reference article). Additionally, assign a confidence score (0-100) to each comparison and place it in brackets at the start of the output
+Compare the ‘Reference Article Text’ (which is a chunk of the reference article) to the ‘Text Referencing The Reference Article’ (which cites the reference article). Identify which parts of the ‘Reference Article Text’ are being cited, referenced, or opposed by the ‘Text Referencing The Reference Article.’ Additionally, assign a confidence score (0-100) to each comparison and place it in brackets next to ‘Support’ or ‘Oppose’ if any part of the text 'Support' or 'Oppose' the ‘Text Referencing The Reference Article’.
 
-By 'citing,' we mean that the 'Text Referencing The Reference Article' refers to or aligns with the information, facts, or concepts in the 'Reference Article Text.' The match can be direct, paraphrased, or conceptually similar.
+    By ‘citing’ or ‘referencing,’ we mean that the ‘Text Referencing The Reference Article’ refers to, aligns with, or supports the information, facts, or concepts in the ‘Reference Article Text.’ The match can be direct, paraphrased, or conceptually similar.
 
-Guidelines:
-- Extract ALL relevant parts of the 'Reference Article Text' (chunk) that is being referenced in the 'Text Referencing The Reference Article.' You may output the whole 'Reference Article Text' (chunk) if the whole chunk is relevant.
-- The match does not need to be exact; it can be a paraphrased or conceptually aligned statement.
-- Consider not only direct references, but also cases where the 'Text Referencing The Reference Article' discusses related facts or concepts in different wording.
-- If no part of the 'Reference Article Text' is cited, respond with 'no'.
+    By ‘opposing,’ we mean that the ‘Text Referencing The Reference Article’ provides a viewpoint or information that contradicts or challenges the information in the ‘Reference Article Text.’
 
-Important Note:
-There might be cases where the phrasing between the 'Reference Article Text' and the 'Text Referencing The Reference Article' differs, but the underlying concepts are aligned. For example, if the 'Reference Article Text' discusses gas production due to bacterial fermentation of lactose and the 'Text Referencing The Reference Article' discusses bloating and flatulence after lactose ingestion, these are conceptually aligned, and the relevant portion from the 'Reference Article Text' should be extracted.
+    Guidelines:
 
-Example of Matching Case:
+        1.	For cited or referenced parts: Extract ALL relevant parts of the ‘Reference Article Text’ that are referenced. Start with ‘Support ([Confidence Score]):’.
+        2.	For opposing parts: Extract ALL relevant parts of the ‘Reference Article Text’ that are opposed. Start with ‘Oppose ([Confidence Score]):’.
+        3.	If no match exists, respond with ‘no’.
+        4.  If the matched ‘Reference Article Text’ is a citation of the reference article (e.g aba citations, DOI, etc...), no matter the classification, give it a score lower than 70
 
-Input:
-'Reference Article Text: Bacterial fermentation of lactose results in production of gases including hydrogen (H2), carbon dioxide (CO2), methane (CH4), and short-chain fatty acids (SCFA) that have effects on GI function (figure 1). Lactose intolerance. Lactose malabsorption (LM) is a necessary precondition for lactose intolerance (LI). However, the two must not be confused and the causes of symptoms must be considered separately. Many individuals with LM have no symptoms after ingestion of a standard serving of dairy products (table 1), whereas others develop symptoms (‘intolerance’) such as abdominal pain, borborygmi (rumbling tummy), and bloating after lactose intake (figure 1).
+    Example Outputs with Confidence Scores:
 
-Text Referencing The Reference Article: The bacteria in the large intestine ferment lactose, resulting in gas formation, which can cause symptoms such as bloating and flatulence after lactose ingestion.'
+    Supporting Example:
+    Input:
+    'Reference Article Text: Bacterial fermentation of lactose produces gases like hydrogen, methane, and CO2, impacting GI function.'
+    'Text Referencing The Reference Article: Fermentation of lactose in the gut leads to gas production, causing bloating.'
+    Output:
+    'Support (90): Bacterial fermentation of lactose produces gases like hydrogen, methane, and CO2, impacting GI function.'
 
-Output:
-'(90) Bacterial fermentation of lactose results in production of gases including hydrogen (H2), carbon dioxide (CO2), methane (CH4), and short-chain fatty acids (SCFA) that have effects on GI function (figure 1). Many individuals with LM have no symptoms after ingestion of a standard serving of dairy products (table 1), whereas others develop symptoms (‘intolerance’) such as abdominal pain, borborygmi (rumbling tummy), and bloating after lactose intake (figure 1).'
+    Supporting Example but is citation of the reference article:
 
-Example of Non-Matching Case (When to Respond with 'No'):
+    Input:  
+    'Reference Article Text:Citation: Marabotto, E.; Ferone, D.;Sheijani, A.D.; Vera, L.; Ziola, S.;Savarino, E.; Bodini, G.; Furnari, M.;Zentilin, P.; Savarino, V.; et al.Prevalence of Lactose Intolerance inPatients with Hashimoto Thyroiditisand Impact on LT4 ReplacementDose.Nutrients 2022, 14, 3017.https://doi.org/10.3390/nu14153017Academic Editors:Elena Grasselliand Ilaria DemoriReceived: 31 May 2022Accepted: 15 July 2022Published: 22 July 2022Publisher’s Note:  
+    'Text Referencing The Reference Article: A meta-analysis reveals that clinical symptoms (abdominal pain, diarrhoea) or self-reporting are not reliable indices for the diagnosis of lactose intolerance.’
 
-Input:
-'Reference Article Text: Lactase persistence is common among populations of Northern European descent. The LCT −13’910:C/C genotype is associated with the ability to digest lactose in adulthood.
+    Output:  
+    'Support (60): Prevalence of Lactose Intolerance inPatients with Hashimoto Thyroiditisand Impact on LT4 ReplacementDose.'
 
-Text Referencing The Reference Article: The bacteria in the large intestine ferment lactose, resulting in gas formation, which can cause symptoms such as bloating and flatulence after lactose ingestion.'
+    Opposing Example:
+    Input:
+    'Reference Article Text: “Lactose intolerance affects around 70 percent of the population.'
+    'Text Referencing The Reference Article: “Recent studies indicate lactose intolerance affects a small proportion of the population.'
+    Output:
+    'Oppose (85): Lactose intolerance affects around 70 percent of the population.'
 
-Output:
-'no'
+    Opposing Example but is citation of the reference article:
 
-Why this case results in 'no':
-In this case, the 'Reference Article Text' discusses lactase persistence and a genetic factor related to lactose digestion, while the 'Text Referencing The Reference Article' discusses gas formation due to bacterial fermentation of lactose. These are different concepts, and no alignment exists between the two texts. Therefore, the correct response is 'no.'
+    Input:  
+    'Reference Article Text: Nutr. 2015, 60, 131–141. [CrossRef] [PubMed]' 
+    'Text Referencing The Reference Article: A meta-analysis reveals that clinical symptoms (abdominal pain, diarrhoea) or self-reporting are not 
+    reliable indices for the diagnosis of lactose intolerance.'
 
-Output ONLY the extraction. (the quoted texts after Output: in examples shown).
+    Output:  
+    'Support (60): Nutr. 2015, 60, 131–141. [CrossRef] [PubMed].'
+
+    Non-Matching Case:
+    
+    Input:
+    'Reference Article Text: “Lactase persistence is common among Northern Europeans.'
+    'Text Referencing The Reference Article: “Fermentation of lactose produces gas.'
+    Output:
+    'no'
+
+    Output ONLY the extraction. (the quoted texts after Output: in examples shown).
 
 ```
 
