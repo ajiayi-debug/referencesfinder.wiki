@@ -97,7 +97,7 @@ This highlighted the need for **improvements in chunk ranking**. Despite these c
 ## **Experiment 4: Semantic Chunking and RAG with Cosine Similarity Retrieval and GPT-4o Re-Ranking**
 
 **Script:**  
-[cossim_retrieve_sieve.py](https://github.com/ajiayi-debug/referencesfinder/blob/main/RAG/cossim_retrieve_sieve.py)
+[cossim_retrieve_sieve.py](https://github.com/ajiayi-debug/referencesfinder/blob/main/backend/cossim_retrieve_sieve.py)
 
 ### **Overview**
 Ranking chunks accurately is crucial to identify the top 3 most semantically relevant chunks for each citation statement. Cosine similarity alone is insufficient for ranking, as chunks with higher scores are not always the most meaningful. Therefore, we integrated **GPT-4o** to re-rank the retrieved chunks based on their semantic similarity to the citation statement. 
@@ -187,7 +187,7 @@ Although useful for validation, the **`Reference identified by GPT-4o in chunk`*
 ## **Experiment 5: Subdocument Chunking and RAG with Cosine Similarity Retrieval and GPT-4o Re-Ranking**
 
 **Script:**  
-[subdocument_test.py](https://github.com/ajiayi-debug/referencesfinder/blob/main/RAG/subdocument_test.py)
+[subdocument_test.py](https://github.com/ajiayi-debug/referencesfinder/blob/main/backend/subdocument_test.py)
 
 ### **What is Subdocument Chunking?**
 Subdocument chunking involves breaking down large texts, such as articles or reports, into smaller, more manageable segments. The summaries of these segments are generated, and only those summaries that are relevant to the query are retrieved, which only the chunks of these pages of these summaries are retrieved. This approach aims to improve retrieval accuracy while reducing computational overhead by eliminating redundant content.
@@ -229,7 +229,7 @@ Subdocument chunking, while theoretically useful, proved to be **unnecessary** f
 
 ## **Experiment 6: Semantic Chunking with Semi-Agentic RAG and Ranking (Current workflow)**
 
-Follow the steps in the [README](https://github.com/ajiayi-debug/referencesfinder) to implement this method.
+Follow the steps in the [README](https://github.com/ajiayi-debug/referencesfinder) to implement this method (with a built in frontend).
 
 ---
 
