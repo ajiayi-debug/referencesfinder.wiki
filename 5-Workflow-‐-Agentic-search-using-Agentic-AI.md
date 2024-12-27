@@ -32,7 +32,7 @@ This system uses four core components:
 
 ## Agentic Search Agents (Steps 1 and 2)
 
-The **Evaluator Agent** assesses the relevance of retrieved papers based on their alignment with a given query. If results are unsatisfactory, it checks it's **prompt database (a database containing existing prompts created previously by Keyword Generator Agent in previous iterations** for prompts tagged as effective and uses the most effective prompt as the new prompt to generate keywords. Else, it signals the **Keyword Generator Agent** to revise the search terms, improving accuracy iteratively.
+The **Evaluator Agent** assesses the relevance of retrieved papers based on their alignment with a given query. If results are unsatisfactory, it checks it's **prompt database (a database containing existing prompts created previously by Keyword Generator Agent in previous iterations** for prompts tagged as effective and uses the most effective prompt with reference to the old (initial) prompt as the new prompt to generate keywords (1A). Else, it generates a new prompt with reference to the old prompt and insert it into the **Keyword Generator Agent** (1B), signaling the **Keyword Generator Agent** to revise the search terms, improving accuracy iteratively.
 
 ### Diagram of Agent Interactions
 
