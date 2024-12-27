@@ -80,7 +80,7 @@ Your task: Generate the new improved prompt with these improvements in mind. The
 
 ## Paper Search, Evaluation, and Iterative Loop (Steps 3 and 4)
 
-This step follows the same [workflow](https://github.com/ajiayi-debug/referencesfinder/wiki/4-Workflow-%E2%80%90-Finding-and-choosing-new-references-for-updates) but applies only to newly found papers (not all existing papers). The relevant data from these new papers—specifically, the top 5 sieved chunks for each statement—is added to the database of top sieved chunks. The **Evaluator Agent** then assesses the combined results (from both new and initial papers).
+This step follows the same [workflow](https://github.com/ajiayi-debug/referencesfinder/wiki/4-Workflow-%E2%80%90-Finding-and-choosing-new-references-for-updates) but applies only to newly found papers (not all existing papers). The relevant data from these new papers—specifically, the top 5 sieved chunks for each statement—is added to the database of top sieved chunks. The **Evaluator Agent** then assesses the combined results (from both new papers found from agentic loop and initial, new papers found in original workflow).
 
 If the evaluation confirms that sieved chunks meet the relevance threshold for all statements, the loop ends. If not, the process repeats, with a maximum of three iterations to prevent infinite loops and to account for cases where certain statements may not have updatable references.
 
