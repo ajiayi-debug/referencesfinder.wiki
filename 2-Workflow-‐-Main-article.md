@@ -184,9 +184,10 @@ Refine the old prompt based on the above guidelines to ensure it delivers superi
 
 OUTPUT THE IMPROVED PROMPT ONLY
 ````
+
 **Prompt Method Used:**  
 **Refinement Prompting:**  
-This prompt instructs GPT-4 to improve an existing prompt by addressing specific shortcomings. It emphasizes enhancing clarity, specificity, and alignment with the desired output format, using detailed guidelines and examples to ensure the revised prompt resolves identified issues effectively.
+This prompt instructs GPT-4o to improve an existing prompt by addressing specific shortcomings. It emphasizes enhancing clarity, specificity, and alignment with the desired output format, using detailed guidelines and examples to ensure the revised prompt resolves identified issues effectively.
 
 
 
