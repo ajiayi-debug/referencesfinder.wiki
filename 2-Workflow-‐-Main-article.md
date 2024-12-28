@@ -244,9 +244,80 @@ Your task is to extract the corrected output from the following text in the form
 ````
 3) Repeat step 2 until **loop ends** or maximum iterations
 
-Based on experimentation, the loop always reaches maximum iterations. However, I noticed that at the second iteration, all extractions will be done accurately and the **corrector agent** accurately corrected the mistakes. However, the loop did not terminate at that point. This could be due to poor prompt engineering and also due to the fact that the document is larger than the usual prompts and as when provided with extensive text, a Large Language Model (LLM) (in this case GPT 4o) may struggle to parse and focus on the task-specific elements due to the lack of clear segmentation or prioritization in the input. This leads me to the next experiment.
+Based on experimentation, the loop always reached maximum iterations. However, I noticed that at the second iteration, all extractions will be done accurately and the **corrector agent** accurately corrected the mistakes. However, the loop did not terminate at that point. This could be due to poor prompt engineering and also due to the fact that the document is larger than the usual prompts and as when provided with extensive text, a Large Language Model (LLM) (in this case GPT 4o) may struggle to parse and focus on the task-specific elements due to the lack of clear segmentation or prioritization in the input. This leads me to the next experiment.
 
 ### **Experiment 4: Correct mistakes once**
 
 This method is similar to experiment 3 but correction is only done once. 
 
+1) **Extractor agent** generates an output.
+**Extractor agent prompt:**
+
+````
+In the following text, what are the full texts of each reference (can be multiple sentences), the name of the reference articles, the year the articles were published and the author(s) of the articles? Format your response in this manner:[['The lactase activity is usually fully or partially restored during recovery of the intestinal mucosa.','Lactose intolerance in infants, children, and adolescents','2006','Heyman M.B' ],...]
+````
+2) **Corrector agent** detects the mistakes with reference to the output and the text itself (input) and outputs the corrected output. 
+**Corrector agent prompt(s):**
+
+Correction of mistakes
+````
+Your task is to validate whether the provided output meets the requirements for extracting references from the given text. The goal is to ensure that all full texts of each reference (can be multiple sentences), the name of the referenced article, the year of publication, and the author(s) of the articles are accurately included in the output based on the requirements:
+    1.Completeness:
+
+        A reference must be included in the output only if all four components are present:
+            - The full text referencing the citation in the text with NO CITATION. e.g The lactase activity is usually fully or partially restored during recovery of the intestinal mucosa.
+            - The title of the referenced article. e.g Lactose intolerance in infants, children, and adolescents
+            - The year of publication. e.g 2006
+            - The author(s) of the article in the same citation style as in the text. e.g Heyman M.B
+        
+        If any of these components is missing, exclude the reference from the output.
+        Specific Scenarios:
+            - If a reference is mentioned in the reference list but no full text is found to cite it, it is okay to exclude it from the output.
+            - If a full text cites a reference but the reference is not included in the reference list, it is acceptable to exclude it from the output.
+    2. Handling Multiple Citations:
+
+        If a full text cites multiple references, it must be repeated in the output for each citation.
+        If the same reference is cited in multiple places in the text, it must appear in the output once per occurrence.
+    3. Format:
+
+        The output must strictly follow this format:
+        [['Full text referencing the citation WITH NO CITATION JUST THE TEXT.', 'Title of the cited work', 'Publication year', 'Author(s)'], ...]
+        e.g [['The lactase activity is usually fully or partially restored during recovery of the intestinal mucosa.','Lactose intolerance in infants, children, and adolescents','2006','Heyman M.B' ],...]
+    4. Exclusions:
+
+        Exclude references missing any of the required components.
+        Exclude unused references (i.e., those not explicitly cited in the text).
+        Exclude references that are incomplete in the reference list.
+    
+    Expected Validation Output:
+        Y: If both completeness and format requirements are met.
+        Reason for failure: If either completeness or format requirements are not met, provide a concise explanation detailing:
+        1. Missing references or citations. (NOTE if the reference has no full text that cites it or a full text cited reference does not exist in the reference list, it is CORRECT to leave it out of the output)
+        2. Any other format or content issues.
+        3. Output the corrected output accounting for mistakes in [['Full text referencing the citation WITH NO CITATION INCLUDED JUST THE TEXT.', 'Title of the cited work', 'Publication year', 'Author(s)'], ...] format after explanation.
+   
+
+    ONLY OUTPUT 'Y' (With NO explanation on why its valid) when valid OR REASON FOR FAILURE when invalid
+
+    **Output:**  
+    {output}  
+
+    **Text:**  
+    {text}  
+````
+
+Extracting corrections
+````
+Your task is to extract the corrected output from the following text in the form of [['Full text referencing the citation.', 'Title of the cited work', 'Publication year', 'Author(s)'], ...] only with NONE of the explanation. 
+    ONLY OUTPUT THE LIST OF LIST and NOTHING ELSE
+    **Errors:**
+    {mistakes}  
+````
+
+**Loop ends**
+
+I found that this method was the most effective among all other experiments and used it for my final workflow. This ensures better accuracy in extraction. In my front end, I also allowed users to check and edit the extractions for ensured quality as the first step, which is extracting statements, citations and references, is the most important as it determines which new papers are returned and which references actually have a chance of being updated, essentially affecting quality of updates. 
+
+## **Final Workflow:**
+
+In conclusion, I utilized experiment 4's method in my official workflow with added accuracy compared to experiment 1. 
