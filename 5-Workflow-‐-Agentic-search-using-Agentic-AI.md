@@ -36,7 +36,7 @@ The **Evaluator Agent** assesses the relevance of retrieved papers based on thei
 
 ### Diagram of Agent Interactions
 
-![image](https://github.com/user-attachments/assets/ee47862b-f3c6-41d7-8471-81de5fdfacf6)
+![image](https://github.com/user-attachments/assets/96f2a0ab-56e5-4867-b80f-3b751f764478)
 
 **Poor quality papers:** Papers are classified as "poor quality" when, for each statement, none of the top 5 chunks meet the “Support” threshold (pre-set to 70/100, adjustable by the user) or if only negative-sentiment chunks are present. These criteria are autonomously assessed by the system to ensure that all statements have **at least** high-relevance, positively aligned content to be considered.
 ### Workflow of Agent Interactions
