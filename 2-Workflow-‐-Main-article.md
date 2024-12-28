@@ -363,4 +363,4 @@ I found that this method was the most effective among all other experiments and 
 
 ## **Final Workflow:**
 
-In conclusion, I utilized experiment 4's method in my official workflow with added accuracy compared to experiment 1. For details on the code, refer to [agentic_initial_check](https://github.com/ajiayi-debug/referencesfinder/blob/main/backend/agentic_initial_check.py)
+In conclusion, I utilized experiment 4's method in my official workflow with added accuracy compared to experiment 1. For details on the code, refer to [agentic_initial_check.py](https://github.com/ajiayi-debug/referencesfinder/blob/main/backend/agentic_initial_check.py)
