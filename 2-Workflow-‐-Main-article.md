@@ -28,6 +28,10 @@ To automate this process, a refined prompt was created to ensure **consistent an
 In the following text, what are the full texts of each reference (can be multiple sentences), the name of the reference articles, the year the articles were published and the author(s) of the articles? Format your response in this manner:[['The lactase activity is usually fully or partially restored during recovery of the intestinal mucosa.','Lactose intolerance in infants, children, and adolescents','2006','Heyman M.B' ],...]
 ````
 
+**Prompt Method Used:**  
+**Zero-shot Prompting:**  
+This prompt provides a clear, single instruction without examples, asking GPT 4o to extract specific details (full texts, article names, publication years, and authors) from the given text and structure the output in the specified format.
+
 This format provides a **structured list of lists**, containing:
 1. **Statements** citing the references.
 2. **Reference article titles**.
@@ -101,6 +105,10 @@ Your task is to validate whether the provided output meets the requirements for 
     {text}  
 ````
 
+**Prompt Method Used:**
+**Validation Prompting:**
+This prompt provides explicit criteria for evaluating the completeness and correctness of an output against specific requirements. It uses GPT-4o to validate extracted references and produce a binary result ("Y" or "N") without relying on examples.
+
 **Prompt agent prompt(s):**
 
 Choosing best effective prompt:
@@ -120,6 +128,10 @@ You are a specialized evaluator agent tasked with selecting the best prompt for 
     Only output the best prompt from the list that excels in these criteria, ensuring it achieves the stated objective effectively.
     List of prompts: {list_of_prompts}
 ````
+
+**Prompt Method Used:**  
+**Few-shot Prompting (Evaluative):**  
+This prompt provides specific evaluation criteria and tasks the model with selecting the best prompt from a provided list. It uses GPT-4o to assess multiple examples and choose the most suitable one based on clarity, focus, constraints, and format requirements, ensuring alignment with the extraction task's objectives.
 
 Generate better prompt:
 
@@ -172,6 +184,11 @@ Refine the old prompt based on the above guidelines to ensure it delivers superi
 
 OUTPUT THE IMPROVED PROMPT ONLY
 ````
+**Prompt Method Used:**  
+**Refinement Prompting:**  
+This prompt instructs GPT-4 to improve an existing prompt by addressing specific shortcomings. It emphasizes enhancing clarity, specificity, and alignment with the desired output format, using detailed guidelines and examples to ensure the revised prompt resolves identified issues effectively.
+
+
 
 2) The **new prompt** will then be inserted into the **extractor agent** and the **extractor agent** will generate a **new output** with the **new prompt** and the same input (text of the article).
 3) Repeat steps 1 and 2 until **loop ends** or until maximum iterations reached.
@@ -244,6 +261,10 @@ Your task is to validate whether the provided output meets the requirements for 
     **Text:**  
     {text}  
 ````
+**Prompt Method Used:**  
+**Validation with Conditional Correction Prompting:**  
+This prompt asks GPT 4o to validate an output against a set of detailed requirements and, if invalid, provide reasons for failure along with a corrected version of the output. It includes explicit criteria for validation, handling specific scenarios, and formatting, while also specifying conditional behavior (binary output or correction with explanation).
+
 
 Extracting corrections
 ````
@@ -252,6 +273,12 @@ Your task is to extract the corrected output from the following text in the form
     **Errors:**
     {mistakes}  
 ````
+
+**Prompt Method Used:**  
+**Zero-shot Correction Prompting:**  
+This prompt directly instructs GPT 4o to generate a corrected output based on identified mistakes, without providing any explanation or additional context. It is a focused, single-task prompt with clear constraints and formatting requirements.
+
+
 3) Repeat step 2 until **loop ends** or maximum iterations
 
 Based on experimentation, the loop always reached maximum iterations. However, I noticed that at the second iteration, all extractions will be done accurately and the **corrector agent** accurately corrected the mistakes. However, the loop did not terminate at that point. This could be due to poor prompt engineering and also due to the fact that the document is larger than the usual prompts and as when provided with extensive text, a Large Language Model (LLM) (in this case GPT 4o) may struggle to parse and focus on the task-specific elements due to the lack of clear segmentation or prioritization in the input. This leads me to the next experiment.
