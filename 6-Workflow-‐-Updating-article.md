@@ -138,11 +138,95 @@ The chunks whereby the noise are removed (irrelevant information) are displayed.
 ### **Using GPT 4o to edit the paper**
 After the user chooses whatever updates they will like (replace, add, edit) by clicking **Finalize**, the chosen updates are sent to GPT 4o as well as the original text.
 
-**Chunking the Document**  
-The text is initially divided into two parts: the reference list and the main content. This segmentation helps ensure that GPT-4 does not hallucinate, as processing a large body of text in one go can lead to inaccuracies and loss of focus. I did not attempt RAG for this portion as this can lead to information loss and inaccuracies.
 
-Prompts:
+1) **Data cleaning with pandas**
+I cleaned the data received using the function update_references() in [expert_decision](https://github.com/ajiayi-debug/referencesfinder/blob/main/backend/expert_decision.py). The function adds and removes references as well as add edits to the initially generated statement and citation extractions based on the user's choice. 
+
+2) **Statement and citation cleaning**
+Based on the clean data, I inserted the respective statements and references into GPT 4o with the following prompt to generate statements with their edited citations:
+
+````
+You are an advanced citation generator tasked with creating structured citations and references. Use the following document as your reference source:
+
+    ----
+    {text}
+    ----
+    The row is formatted as follows:
+    [Statement with Author and year pair, Reference article names in a list]
+
+    Based on the data provided in the row, generate citations and references in the same format as those in the document. If the row already contains the exact same citations and references as the document, simply repeat the same output. Otherwise, use the row's information to create new citations and references.
+    For example: 
+    In document;
+    Statement with citation: ' A meta-analysis reveals that clinical symptoms (abdominal pain, diarrhoea) or self-reporting are not reliable indices for the diagnosis of lactose intolerance (Jellema et al., 2010).'
+    Reference: 'Jellema P. et al. (2010). Lactose malabsorption and intolerance: a systematic review on the diagnostic value of gastrointestinal symptoms and self-reported milk intolerance. Q J Med; 103:555-572.'
 
 
-**Replace**
-1) 
+    Your input from the row:
+    ['A meta-analysis reveals that clinical symptoms (abdominal pain, diarrhoea) or self-reporting are not reliable indices for the diagnosis of lactose intolerance. (Salah M Bakry, Ziad Banoun, Ammar Abdulfattah, Fawaz M Alkhatib, Mussad Almhmadi, Mohammed Alharbi, Adel A Alluhaybi, M. O. Krenshi, Fahad Alharthi, S. Ekram (2023); Julia Leszkowicz, K. Plata-Nazar, A. Szlagatys-Sidorkiewicz (2022); Muhammad Yousuf, Beenish Khanzada, Mehvish Jabeen Channa, Autif Hussain Mangi, Fahim Ullah Khan (2024); Julia Leszkowicz, K. Plata-Nazar, A. Szlagatys-Sidorkiewicz (2022); Julia Leszkowicz, K. Plata-Nazar, A. Szlagatys-Sidorkiewicz (2022); Muhammad Yousuf, Beenish Khanzada, Mehvish Jabeen Channa, Autif Hussain Mangi, Fahim Ullah Khan (2024))',['Comparison of Knowledge of Lactose Intolerance and Cow’s Milk Allergy Among the Medical Students at Two Universities in Saudi Arabia', 'Can Lactose Intolerance Be a Cause of Constipation? A Narrative Review', 'Clinical Assessment and Demographic Insights of Lactose Intolerance Among Diarrheal Children at Hyderabad, Pakistan', 'Can Lactose Intolerance Be a Cause of Constipation? A Narrative Review', 'Can Lactose Intolerance Be a Cause of Constipation? A Narrative Review', 'Clinical Assessment and Demographic Insights of Lactose Intolerance Among Diarrheal Children at Hyderabad, Pakistan']]
+    Your output:
+
+    ['A meta-analysis reveals that clinical symptoms (abdominal pain, diarrhea) or self-reporting are not reliable indices for the diagnosis of lactose intolerance (Bakry et al., 2023; Leszkowicz et al., 2022; Yousuf et al., 2024).',['(Salah M Bakry et al., 2023). Comparison of Knowledge of Lactose Intolerance and Cow’s Milk Allergy Among the Medical Students at Two Universities in Saudi Arabia']].
+
+    Take note that you replace the original references and citations with whatever is in the row. WHatever is in the row can include old and new references or just new references. Just follow suit.
+    Row data:
+    {row}
+
+    **Output format**:
+    ['Statement(citation)',['Reference 1',...]]
+    Take note that even if single reference, still need quotation around it in a list
+
+    Ensure the output strictly follows the format above, with accurate citations and references aligned to the style in the document.
+````
+
+For statements with edits, I used the following prompt to update the statements:
+````
+You are an advanced citation generator tasked with creating structured citations and references. Use the following document only as a style reference for formatting citations and references:
+    ----
+    {text}
+    ----
+    The row is formatted as:
+
+    Edits: A text.
+    References: A list of article names to be cited for the edits.
+
+    Rules:
+    1. Do Not Use Content from the Document:
+
+        The document serves only as a style guide for formatting citations and references.
+        Do not extract or infer content (statements or references) from the document unless explicitly specified.
+    2. Use the Row Data Exclusively:
+
+        Generate the updated statement and references using only the data provided in the row (Edits and References).
+    3. Check for Proper Formatting:
+
+        Ensure citations in the Edits follow the citation style in the document (e.g., "Author et al., Year").
+        Ensure references in the References are formatted to match the style in the document.
+    Output Requirements:
+
+    Create the Edits with formatted citations. USE THE CONTENT IN THE EDIT ONLY FOR THE EDIT AND THE REFERENCE FOR THE CITATION
+    Return the updated statement and reference list in the following format:
+    Sample output:
+    ['Edits (citations)', ['Reference 1', 'Reference 2']]
+
+    Even if there is only one reference, it must be enclosed in a list.
+    Ensure all citations and references strictly follow the format and style of the document   
+
+    Input:
+    {row}
+````
+3) **Chunking**
+The text is divided into two parts: the reference list and the main content. This segmentation helps ensure that GPT-4o does not hallucinate, as processing a large body of text in one go can lead to inaccuracies and loss of focus. 
+
+**Editing the reference list:**
+
+The text and the changes are sent into GPT 4o with the following prompts:
+
+To extract the reference list:
+````
+You are a reference list locator. You locate the reference list and output the heading of the reference list as well as all references as it is. Make sure it is the exact wording.
+    ----
+    The text is:
+    {text}
+    ----
+````
+Edit the reference list with the n
