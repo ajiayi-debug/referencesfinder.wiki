@@ -57,6 +57,7 @@ Chunks undergo a filtering process where irrelevant information (noise) is remov
 
 ## `/udecide`
 
+![image](https://github.com/user-attachments/assets/9fd66f1b-0214-4dca-9dea-d33ecb4a1ef2)
 For more details, refer to the script [expert_decision.py](https://github.com/ajiayi-debug/referencesfinder/blob/main/backend/expert_decision.py)
 ### **Using GPT-4o to Edit the Paper**
 After the user selects updates (e.g., replace, add, edit) and clicks **Finalize**, the chosen updates, along with the original text, are processed by GPT-4o.
@@ -160,6 +161,8 @@ This method ensures precise and structured updates to the reference list while a
 ---
 
 ## **/fileviewer**
+
+![image](https://github.com/user-attachments/assets/01b70809-cb64-4dcc-9b36-e763f0ee4365)
 Finally, the updated content, including references and citations, is delivered to the user in a `.txt` file, ensuring compatibility and ease of access.
 
 
