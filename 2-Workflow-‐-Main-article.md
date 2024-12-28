@@ -48,7 +48,7 @@ Inspired by my **Agentic Search** system, I tried to create a similar workflow f
 
 #### **Diagram of workflow**
 
-![image](https://github.com/user-attachments/assets/ca39c7c9-27d4-4c99-a98a-382a77139a85)
+![image](https://github.com/user-attachments/assets/bd4cd645-7ed8-42b4-b244-eddf1542f766)
 
  
 1) An **evaluator agent** will check if the extraction (extraction of statements, citations and references) was done properly with the initial prompt in the **extractor agent**. If it is, the system will return the extracted statements, citations and references and the **loop ends**. Else, it will trigger the **prompt agent**. Firstly, it will check the **prompt database** for previous effective prompts. If there are, it will choose the best effective prompt in reference to the prompt used by the **extractor agent** to output the poor results. Else, it will **generate** a new prompt in reference to the prompt used by the **extractor agent** to output the poor results. This prompt (either chosen from **prompt database** or **generated**) will then become the **new prompt**
