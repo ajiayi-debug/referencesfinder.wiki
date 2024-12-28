@@ -214,10 +214,10 @@ You are an advanced citation generator tasked with creating structured citations
     Input:
     {row}
 ````
-3) **Chunking**
+3) **Chunking and updating**
 The text is divided into two parts: the reference list and the main content. This segmentation helps ensure that GPT-4o does not hallucinate, as processing a large body of text in one go can lead to inaccuracies and loss of focus. 
 
-**Editing the reference list:**
+**Updating the reference list:**
 
 The text and the changes are sent into GPT 4o with the following prompts:
 
@@ -282,4 +282,39 @@ You are a reference list editor. Edit the Reference list by:
     Reference list:
 ````
 
+Finally, the edited reference list replaces the reference list in the text.
+
+**Updating the text content**
+For replacement and additions:
+The text and the full list of the statement and citations (with all updates) are inserted into GPT 4o with the following prompt:
+````
+You are a text editor. You edit the following text:
+    {text}
+    Your input: [Statement(citation),...]
+
+    Your task:
+    1. Locate the statement in the text
+    2. Replace the statement and it's citation in the text with the statement and it's citation in the list
+    3. Output the text with the inserted edits
+
+    Input: {new_statements}
+    Output:
+````
+For edits:
+The text and the full list of the statement and citations (with all updates) are inserted into GPT 4o with the following prompt:
+````
+You are a text editor. You edit the following text:
+    {text}
+    Your input: [[Statement to place edit behind (put behind it's citation as well),edit (with citation), reference],...]
+
+    Your task:
+    1. Locate the statement in the text
+    2. Insert the edit with it's citation behind the statement and the statement's citation
+    3. Output the text with the inserted edits
+
+    Input: {list}
+    Output:
+````
+
+And finally, the user receives the updated output in the form of a .txt file.
 
