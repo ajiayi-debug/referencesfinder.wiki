@@ -2,6 +2,8 @@
 
 To maintain the highest level of accuracy in updating the article, users are empowered to decide which returned articles should be included in the updates. While this process could potentially be automated using agents, time constraints prevented the implementation of such an approach. Additionally, given the current limitations of Large Language Models, such as the risk of hallucinations, incorporating user input—ideally from an expert—provides an added layer of reliability and ensures trustworthy updates.
 
+In this wiki, as most steps are self explanatory, I will just go in depth into the details of certain steps that are unclear such as how the summary is generated, how the paper gets edited just by clicking a few buttons, etc...
+
 ## /select
 ![image](https://github.com/user-attachments/assets/4a2624c3-3b4d-459e-94fc-611bcb37b470)
 
@@ -131,4 +133,16 @@ The chunks retrieved by the retriever are displayed.
 
 The chunks whereby the noise are removed (irrelevant information) are displayed.
 
+## **/udecide**
 
+### **Using GPT 4o to edit the paper**
+After the user chooses whatever updates they will like (replace, add, edit) by clicking **Finalize**, the chosen updates are sent to GPT 4o as well as the original text.
+
+**Chunking the Document**  
+The text is initially divided into two parts: the reference list and the main content. This segmentation helps ensure that GPT-4 does not hallucinate, as processing a large body of text in one go can lead to inaccuracies and loss of focus. I did not attempt RAG for this portion as this can lead to information loss and inaccuracies.
+
+Prompts:
+
+
+**Replace**
+1) 
