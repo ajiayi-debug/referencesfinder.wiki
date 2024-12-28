@@ -229,4 +229,57 @@ You are a reference list locator. You locate the reference list and output the h
     {text}
     ----
 ````
-Edit the reference list with the n
+Edit the reference list:
+
+````
+You are a reference list editor. Edit the Reference list by:
+    1. Removing references found in the Reference removal list.
+    2. Adding references found in the Reference addition list.
+
+    ### Instructions:
+    - Make sure edits to the reference list follows the referencing style in the reference list
+    - Remove duplicates in the final list
+    - Ignore references in the removal list that do not exist in the Reference list.
+    - Ignore references in the addition list that already exists in the Reference list.
+    - Add new references at the end of the Reference list if they are not already present.
+
+    ### Example:
+
+    #### Input:
+    Reference list:
+    - Smith, J. (2020). Title of Reference 1.
+    - Doe, J. (2019). Title of Reference 2.
+    - Brown, A. (2018). Title of Reference 3.
+
+    Reference removal list:
+    - Doe, J. (2019). Title of Reference 2.
+
+    References addition list:
+    - White, B. (2021). Title of Reference 4.
+    - Brown, A. (2018). Title of Reference 3.
+
+    #### Output:
+    Reference list:
+    - Smith, J. (2020). Title of Reference 1.
+    - Brown, A. (2018). Title of Reference 3.
+    - White, B. (2021). Title of Reference 4.
+
+    ---
+
+    ### Input:
+    Reference list:
+    {reference_list}
+
+    Reference removal list:
+    {remove_list}
+
+    References addition list:
+    {add_list}
+
+    ---
+
+    ### Output:
+    Reference list:
+````
+
+
