@@ -184,6 +184,11 @@ With this in mind, I moved on to the next experiment
 
 Instead of getting GPT 4o to re-extract all data with a new prompt, I thought of an algorithm whereby a **corrector agent** detects mistakes in the output and edits the mistakes, essentially correcting the output. 
 
+#### **Diagram of workflow**
+
+![image](https://github.com/user-attachments/assets/c4823f02-f5c0-42d0-8b94-7ca8e7dcd9ff)
+
+
 1) **Extractor agent** generates an output.
 **Extractor agent prompt:**
 
@@ -254,6 +259,11 @@ Based on experimentation, the loop always reached maximum iterations. However, I
 ### **Experiment 4: Correct mistakes once**
 
 This method is similar to experiment 3 but correction is only done once. 
+
+#### **Diagram of workflow**
+
+![image](https://github.com/user-attachments/assets/ff67bf5e-be3b-4b36-a766-67292cd927cc)
+
 
 1) **Extractor agent** generates an output.
 **Extractor agent prompt:**
