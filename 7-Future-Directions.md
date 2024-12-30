@@ -28,5 +28,5 @@ To save cost, you can use open source models like BERT, etc...
 
 **Knowledge Graph RAG for searching new papers**
 
-Due to the nature of authors authoring many papers, we can create a knowledge graph of papers in terms of authors and their related papers to search for new papers. The idea behind this is that authors may re-visit topics they have already written and improve or debunk them.
+Given that authors often publish multiple papers, we can leverage a knowledge graph to map authors and their related works. This approach allows us to search for new papers by identifying authors who revisit topics they’ve previously written about—either to refine, expand, or challenge earlier findings.
 
